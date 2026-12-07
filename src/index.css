@@ -443,7 +443,15 @@ a { color: var(--pine-deep); }
 .compare-screen thead th { font-family: Fraunces, serif; font-size: 18px; }
 
 .maplibregl-marker.postcode-pin {
-  position: absolute;
+  width: max-content;
+  height: max-content;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.postcode-pin-label {
+  position: relative;
+  display: inline-block;
   width: max-content;
   background: var(--cinnabar);
   color: white;
@@ -454,17 +462,18 @@ a { color: var(--pine-deep); }
   padding: 2px 7px 3px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
 }
-.postcode-pin::after {
+.postcode-pin-label::after {
   content: "";
   position: absolute;
   left: 50%;
   bottom: -6px;
   width: 8px;
   height: 8px;
+  margin-left: -4px;
   background: var(--cinnabar);
   border-right: 2px solid white;
   border-bottom: 2px solid white;
-  transform: translateX(-50%) rotate(45deg);
+  transform: rotate(45deg);
 }
 
 .sr-only {

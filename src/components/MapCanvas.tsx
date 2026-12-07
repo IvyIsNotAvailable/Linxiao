@@ -318,7 +318,10 @@ export function MapCanvas({
       if (!markerRef.current) {
         const element = document.createElement("div");
         element.className = "postcode-pin";
-        element.textContent = "邮编";
+        const label = document.createElement("span");
+        label.className = "postcode-pin-label";
+        label.textContent = "邮编";
+        element.appendChild(label);
         markerRef.current = new maplibregl.Marker({ element, anchor: "bottom" })
           .setLngLat([origin.lng, origin.lat])
           .addTo(map);

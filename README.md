@@ -13,6 +13,15 @@ npm run dev
 
 开发服务器是 [http://127.0.0.1:4721](http://127.0.0.1:4721)。
 
+静态站点：
+
+```bash
+npm run build
+npx vite preview --host 127.0.0.1 --port 4721
+```
+
+`dist/` 就是全部文件。把它放到任意静态托管即可，不需要服务器端代码。站点会在浏览器里请求 `https://api.postcodes.io` 和 OpenFreeMap 的地图瓦片。
+
 `public/schools.json` 已经生成，不重新下载原始表格也能打开网站。要更新数据：
 
 ```bash
@@ -32,7 +41,7 @@ python3 scripts/prepare_schools.py
 
 学生人数来自 GIAS 里的学校普查，这份名录中的普查日期是 2026-01-15。坐标由 Easting/Northing（OSGB36）换算成 WGS84。
 
-Ofsted 总评代码沿用管理信息里的 1 杰出、2 良好、3 需要改进、4 不足。没有总评、或总评属于旧 URN 的，标为暂无。私立学校这份 Ofsted 文件里没有总评（本次合并结果是 0 所），页面保持「暂无总评」，不用 ISI 视察结论填上。
+Ofsted 总评代码沿用管理信息里的 1 杰出、2 良好、3 需要改进、4 不足。没有总评、或总评属于旧 URN 的，标为暂无。私立学校这份 Ofsted 文件里没有总评（本次合并结果是 0 所），页面保持「暂无总评」，不用 ISI 视察结论填上。Ofsted 自己的统计说明写明：从 2024 年 9 月 1 日起，公立学校的分级督导不再给出 overall effectiveness 这一项，更早的总评保留到下次督导。见 [methodology: state-funded schools inspections and outcomes](https://www.gov.uk/government/statistics/state-funded-schools-inspections-and-outcomes-as-at-31-december-2024/methodology-state-funded-schools-inspections-and-outcomes-as-at-31-december-2024)。
 
 纳入的是英格兰仍在开办的公立学校（社区、志愿、基金会、学园、自由学校、特殊学校、UTC、工作室学校）和私立学校（Other independent school、Other independent special school）。不含幼儿园、学生转介单位、替代教育、16–19 院校、威尔士学校和海外学校。
 

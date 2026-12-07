@@ -77,7 +77,17 @@ export function SchoolDetail({
         <p className="detail-note">
           {independent
             ? "没有适用于这所学校的 Ofsted 总评。很多私立学校由 ISI 视察，ISI 的结论不会被换成杰出、良好、需要改进或不足。"
-            : "这份 Ofsted 数据里没有适用于该校当前 URN 的总评。2024 年 9 月起，不少新督导不再给出单一总评，这里不会用别的分数补上。"}
+            : <>
+                没有适用于该校当前 URN 的单一总评。2024年9月1日起，Ofsted 对公立学校的分级督导不再给出这一项，更早的总评会保留到下次督导（
+                <a
+                  href="https://www.gov.uk/government/statistics/state-funded-schools-inspections-and-outcomes-as-at-31-december-2024/methodology-state-funded-schools-inspections-and-outcomes-as-at-31-december-2024"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Ofsted 的统计说明
+                </a>
+                ）。
+              </>}
         </p>
       )}
       <dl>

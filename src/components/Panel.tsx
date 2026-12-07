@@ -256,7 +256,15 @@ export function Panel(props: Props) {
             距离是直线，不是步行时间，也不是学区边界。私立学校没有学区，所以不会以它们为圆心画半径。录取以学校和地方政府公布的规则为准。
           </p>
           <p>
-            公立学校的总评只来自 Ofsted 截至 {meta?.ofstedAsAt ?? "公布日"} 的分级督导，而且必须对应当前 URN。私立学校若这份数据里没有总评，就保持「暂无总评」，不用 ISI 或其他结论填上。
+            公立学校的总评只来自 Ofsted 截至 {meta?.ofstedAsAt ?? "公布日"} 的分级督导，而且必须对应当前 URN。2024年9月1日起，分级督导不再给出单一总评，更早的总评会保留到下次督导（
+            <a
+              href="https://www.gov.uk/government/statistics/state-funded-schools-inspections-and-outcomes-as-at-31-december-2024/methodology-state-funded-schools-inspections-and-outcomes-as-at-31-december-2024"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Ofsted 的统计说明
+            </a>
+            ）。私立学校若没有总评，就保持「暂无总评」，不用 ISI 的结论填上。
           </p>
         </details>
       </div>
