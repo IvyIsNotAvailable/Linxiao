@@ -4,14 +4,14 @@ import { MapCanvas, type CameraRequest, type MapPadding } from "./components/Map
 import { Panel } from "./components/Panel";
 import { ShortlistDrawer } from "./components/ShortlistDrawer";
 import { CompareView } from "./components/CompareView";
-import { parseBusRoutes } from "./lib/bus";
+import { allPlottedStops, busStopsNear, parseBusFile } from "./lib/bus";
 import { toFeatureCollection } from "./lib/geo";
 import { lookupPostcode, outsideEnglandNote } from "./lib/postcode";
 import { matchesFilters, schoolsWithin } from "./lib/schools";
 import { COMPARE_LIMIT, SHORTLIST_LIMIT, loadShortlist, saveShortlist } from "./lib/shortlist";
 import {
   DEFAULT_FILTERS,
-  type BusRoute,
+  type BusRecord,
   type Dataset,
   type Filters,
   type Origin,
@@ -42,7 +42,8 @@ export default function App() {
   const [shortlistOpen, setShortlistOpen] = useState(false);
   const [compareOpen, setCompareOpen] = useState(false);
   const [schoolCircle, setSchoolCircle] = useState(true);
-  const [busRoutes, setBusRoutes] = useState<Record<number, BusRoute[]>>({});
+  const [busRecords, setBusRecords] = useState<Record<number, BusRecord>>({});
+  const [showAllStops, setShowAllStops] = useState(false);
   const [activeRoute, setActiveRoute] = useState<{ urn: number; index: number } | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [camera, setCamera] = useState<CameraRequest>({ kind: "england", nonce: 0 });
@@ -77,8 +78,8 @@ export default function App() {
   useEffect(() => {
     fetch("/bus-routes.json")
       .then((response) => (response.ok ? response.json() : {}))
-      .then((payload) => setBusRoutes(parseBusRoutes(payload)))
-      .catch(() => setBusRoutes({}));
+      .then((payload) => setBusRecords(parseBusFile(payload)))
+      .catch(() => setBusRecords({}));
   }, []);
 
   useEffect(() => {
@@ -141,11 +142,19 @@ export default function App() {
     setCamera(next);
   }
 
-  const selectedRoutes = selected && selected.sec === "in" ? (busRoutes[selected.u] ?? []) : [];
+  const selectedBus = selected && selected.sec === "in" ? (busRecords[selected.u] ?? null) : null;
   const routeStops =
     activeRoute && selected && activeRoute.urn === selected.u
-      ? (selectedRoutes[activeRoute.index]?.stops ?? null)
+      ? (selectedBus?.routes[activeRoute.index]?.stops ?? null)
       : null;
+  const nearbyBuses = useMemo(
+    () => (origin ? busStopsNear(busRecords, origin, 1) : []),
+    [busRecords, origin],
+  );
+  const allStops = useMemo(
+    () => (showAllStops ? allPlottedStops(busRecords) : EMPTY_GEO),
+    [showAllStops, busRecords],
+  );
 
   async function onSearch(event: FormEvent) {
     event.preventDefault();
@@ -253,6 +262,7 @@ export default function App() {
         selected={selected}
         showSchoolCircle={schoolCircle && selected != null && selected.sec === "st"}
         routeStops={routeStops}
+        allStops={allStops}
         camera={camera}
         padding={padding}
         onSelect={selectSchool}
@@ -289,6 +299,14 @@ export default function App() {
             </button>
           )}
         </form>
+        <button
+          type="button"
+          className={`ghost shortlist-button ${showAllStops ? "on" : ""}`}
+          aria-pressed={showAllStops}
+          onClick={() => setShowAllStops((on) => !on)}
+        >
+          校车站点
+        </button>
         <button type="button" className="ghost shortlist-button" onClick={() => setShortlistOpen(true)}>
           短名单
           <span className="count-badge">{shortlist?.urns.length ?? 0}</span>
@@ -318,7 +336,8 @@ export default function App() {
         onBack={() => setSelectedUrn(null)}
         onToggleShortlist={toggleShortlist}
         showSchoolCircle={schoolCircle}
-        routes={selectedRoutes}
+        bus={selectedBus}
+        nearbyBuses={nearbyBuses}
         activeRoute={activeRoute && selected && activeRoute.urn === selected.u ? activeRoute.index : null}
         onToggleSchoolCircle={setSchoolCircle}
         onShowRoute={(index) => {

@@ -1,4 +1,5 @@
-import type { BusRoute, Origin, School } from "../types";
+import type { BusRecord, Origin, School } from "../types";
+import { stopIsApproximate, stopIsPlotted } from "../lib/bus";
 import { ratingKey } from "../types";
 import {
   PHASE_LABEL,
@@ -23,7 +24,7 @@ interface Props {
   origin: Origin | null;
   saved: boolean;
   showSchoolCircle: boolean;
-  routes: BusRoute[];
+  bus: BusRecord | null;
   activeRoute: number | null;
   onBack: () => void;
   onToggleShortlist: () => void;
@@ -37,7 +38,7 @@ export function SchoolDetail({
   origin,
   saved,
   showSchoolCircle,
-  routes,
+  bus,
   activeRoute,
   onBack,
   onToggleShortlist,
@@ -186,7 +187,7 @@ export function SchoolDetail({
       )}
       {independent && (
         <BusSection
-          routes={routes}
+          bus={bus}
           activeRoute={activeRoute}
           onShowRoute={onShowRoute}
           onClearRoute={onClearRoute}
@@ -198,12 +199,12 @@ export function SchoolDetail({
 }
 
 function BusSection({
-  routes,
+  bus,
   activeRoute,
   onShowRoute,
   onClearRoute,
 }: {
-  routes: BusRoute[];
+  bus: BusRecord | null;
   activeRoute: number | null;
   onShowRoute: (index: number) => void;
   onClearRoute: () => void;
@@ -211,49 +212,70 @@ function BusSection({
   return (
     <section className="bus-section">
       <h3>校车线路</h3>
-      {routes.length === 0 ? (
-        <p className="detail-note">还没有这所学校的校车线路。线路按 URN 写在单独的数据文件里，当前文件是空的。</p>
+      {!bus ? (
+        <p className="detail-note">这所学校不在已核对的伦敦私立学校校车名单里。</p>
       ) : (
-        <ul className="bus-routes">
-          {routes.map((route, index) => {
-            const open = activeRoute === index;
-            const mapped = route.stops.filter((stop) => Number.isFinite(stop.lat) && Number.isFinite(stop.lng));
-            return (
-              <li key={`${route.name}-${index}`} className={open ? "open" : ""}>
-                <strong>{route.name}</strong>
-                {route.operator && <span className="school-meta">运营商 {route.operator}</span>}
-                {route.notes && <span className="school-meta">{route.notes}</span>}
-                {route.lastChecked && <span className="school-meta">核对日期 {route.lastChecked}</span>}
-                {route.sourceUrl && (
-                  <a href={route.sourceUrl} target="_blank" rel="noreferrer">
-                    查看来源
-                  </a>
-                )}
-                {mapped.length > 0 ? (
-                  <button type="button" className="text-button" onClick={() => (open ? onClearRoute() : onShowRoute(index))}>
-                    {open ? "关闭地图线路" : `在地图上查看 ${mapped.length} 个站`}
-                  </button>
-                ) : (
-                  <span className="school-meta">这条线路没有可画到地图上的坐标。</span>
-                )}
-                {open && (
-                  <ol className="bus-stops">
-                    {route.stops.map((stop) => (
-                      <li key={`${stop.order}-${stop.name}`}>
-                        <span>{stop.order}. {stop.name || "未写站名"}</span>
-                        <span className="school-meta">
-                          {stop.am ? `早 ${stop.am}` : "早间时间未提供"}
-                          {" · "}
-                          {stop.pm ? `下午 ${stop.pm}` : "下午时间未提供"}
-                        </span>
-                      </li>
+        <>
+          {bus.statusLabel && <p className="status-label">{bus.statusLabel}</p>}
+          {bus.note && <p className="detail-note">{bus.note}</p>}
+          <p className="detail-note">
+            名单来自学校公开页面，有的时刻表是前一学年的。站点是否还停、班次是否还开，请向学校确认。
+          </p>
+          {bus.routes.length === 0 ? null : (
+            <ul className="bus-routes">
+              {bus.routes.map((route, index) => {
+                const open = activeRoute === index;
+                const mapped = route.stops.filter(stopIsPlotted);
+                return (
+                  <li key={`${route.name}-${index}`} className={open ? "open" : ""}>
+                    <strong>{route.name || "（线路未命名）"}</strong>
+                    {route.operator && <span className="school-meta">运营商 {route.operator}</span>}
+                    {route.notes && <span className="school-meta">{route.notes}</span>}
+                    {route.lastChecked && <span className="school-meta">核对日期 {route.lastChecked}</span>}
+                    {route.sourceUrls.map((url) => (
+                      <a key={url} href={url} target="_blank" rel="noreferrer">
+                        查看来源
+                      </a>
                     ))}
-                  </ol>
-                )}
-              </li>
-            );
-          })}
-        </ul>
+                    {mapped.length > 0 ? (
+                      <button
+                        type="button"
+                        className="text-button"
+                        onClick={() => (open ? onClearRoute() : onShowRoute(index))}
+                      >
+                        {open
+                          ? "关闭地图线路"
+                          : `在地图上查看 ${mapped.length} 个已定位站点${
+                              mapped.length < route.stops.length ? `（共 ${route.stops.length} 站）` : ""
+                            }`}
+                      </button>
+                    ) : (
+                      route.stops.length === 0 && <span className="school-meta">公开页面没有站点名单。</span>
+                    )}
+                    {open && (
+                      <ol className="bus-stops">
+                        {route.stops.map((stop) => (
+                          <li key={`${stop.order}-${stop.name}`} className={stopIsApproximate(stop) ? "approx" : ""}>
+                            <span>
+                              {stop.order}. {stop.name}
+                              {stopIsApproximate(stop) ? "（大约，只定位到地区）" : ""}
+                              {!stopIsPlotted(stop) ? "（未定位，不在地图上）" : ""}
+                            </span>
+                            <span className="school-meta">
+                              {stop.am ? `早 ${stop.am}` : "早间时间未提供"}
+                              {" · "}
+                              {stop.pm ? `下午 ${stop.pm}` : "下午时间未提供"}
+                            </span>
+                          </li>
+                        ))}
+                      </ol>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </>
       )}
     </section>
   );

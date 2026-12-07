@@ -1,4 +1,5 @@
-import type { BusRoute, DatasetMeta, Filters, Origin, Phase, RatingKey, School, SchoolType, Sector } from "../types";
+import type { BusRecord, DatasetMeta, Filters, Origin, Phase, RatingKey, School, SchoolType, Sector } from "../types";
+import type { NearbyBusStop } from "../lib/bus";
 import { PHASES, RADIUS_OPTIONS, RATINGS, SECTORS, TYPES, ratingKey } from "../types";
 import { PHASE_LABEL, RATING_COLOR, RATING_LABEL, SECTOR_LABEL, TYPE_LABEL, ageLabel } from "../labels";
 import { formatDistance } from "../lib/geo";
@@ -26,7 +27,8 @@ interface Props {
   onBack: () => void;
   onToggleShortlist: (urn: number) => void;
   showSchoolCircle: boolean;
-  routes: BusRoute[];
+  bus: BusRecord | null;
+  nearbyBuses: NearbyBusStop[];
   activeRoute: number | null;
   onToggleSchoolCircle: (on: boolean) => void;
   onShowRoute: (index: number) => void;
@@ -57,7 +59,8 @@ export function Panel(props: Props) {
     onBack,
     onToggleShortlist,
     showSchoolCircle,
-    routes,
+    bus,
+    nearbyBuses,
     activeRoute,
     onToggleSchoolCircle,
     onShowRoute,
@@ -217,7 +220,7 @@ export function Panel(props: Props) {
               origin={origin}
               saved={shortlisted.has(selected.u)}
               showSchoolCircle={showSchoolCircle}
-              routes={routes}
+              bus={bus}
               activeRoute={activeRoute}
               onBack={onBack}
               onToggleShortlist={() => onToggleShortlist(selected.u)}
@@ -226,14 +229,43 @@ export function Panel(props: Props) {
               onClearRoute={onClearRoute}
             />
           ) : (
-            <ResultList
-              origin={origin}
-              totalOnMap={totalOnMap}
-              ranked={ranked}
-              shortlisted={shortlisted}
-              onSelect={onSelect}
-              onToggleShortlist={onToggleShortlist}
-            />
+            <>
+              {origin && nearbyBuses.length > 0 && (
+                <div className="nearby-bus">
+                  <p className="result-count">校车停在这附近的私立学校 · {nearbyBuses.length} 所</p>
+                  <p className="fine">
+                    下面是校车站点落在 {origin.postcode} 大约 1 公里内的学校。学校本身不一定在搜索半径里。班次请向学校确认。
+                  </p>
+                  <ul className="school-list">
+                    {nearbyBuses.slice(0, 12).map((hit) => (
+                      <li key={hit.urn}>
+                        <button type="button" className="school-row" onClick={() => onSelect(hit.urn)}>
+                          <span className="diamond" aria-hidden="true">◆</span>
+                          <span className="school-copy">
+                            <span className="school-name">{hit.schoolName}</span>
+                            <span className="school-meta">
+                              {hit.routeName || "线路未命名"} · {hit.stopName}
+                              {hit.confidence === "到地区" ? " · 大约位置" : ""} · {formatDistance(hit.km)}
+                            </span>
+                          </span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                  {nearbyBuses.length > 12 && (
+                    <p className="fine">还有 {nearbyBuses.length - 12} 所。打开「校车站点」可以在地图上一起看。</p>
+                  )}
+                </div>
+              )}
+              <ResultList
+                origin={origin}
+                totalOnMap={totalOnMap}
+                ranked={ranked}
+                shortlisted={shortlisted}
+                onSelect={onSelect}
+                onToggleShortlist={onToggleShortlist}
+              />
+            </>
           )}
         </div>
 

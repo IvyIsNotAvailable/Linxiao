@@ -32,6 +32,7 @@ interface Props {
   selected: { lat: number; lng: number } | null;
   showSchoolCircle: boolean;
   routeStops: BusStop[] | null;
+  allStops: FeatureCollection;
   camera: CameraRequest;
   padding: MapPadding;
   onSelect: (urn: number) => void;
@@ -55,6 +56,7 @@ export function MapCanvas({
   selected,
   showSchoolCircle,
   routeStops,
+  allStops,
   camera,
   padding,
   onSelect,
@@ -91,6 +93,7 @@ export function MapCanvas({
       map.addSource("circles", { type: "geojson", data: EMPTY });
       map.addSource("selected", { type: "geojson", data: EMPTY });
       map.addSource("route", { type: "geojson", data: EMPTY });
+      map.addSource("bus-all", { type: "geojson", data: EMPTY });
 
       map.addLayer({
         id: "search-fill",
@@ -182,6 +185,18 @@ export function MapCanvas({
         },
       });
       map.addLayer({
+        id: "bus-all-points",
+        type: "circle",
+        source: "bus-all",
+        paint: {
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 2.2, 12, 4, 15, 6],
+          "circle-color": ["case", ["==", ["get", "approx"], 1], "rgba(92, 61, 138, 0.25)", "#5c3d8a"],
+          "circle-stroke-width": ["case", ["==", ["get", "approx"], 1], 2, 1],
+          "circle-stroke-color": "#5c3d8a",
+          "circle-opacity": 0.9,
+        },
+      });
+      map.addLayer({
         id: "route-line",
         type: "line",
         source: "route",
@@ -192,10 +207,22 @@ export function MapCanvas({
         id: "route-stops",
         type: "circle",
         source: "route",
-        filter: ["==", ["geometry-type"], "Point"],
+        filter: ["all", ["==", ["geometry-type"], "Point"], ["!=", ["get", "approx"], 1]],
         paint: {
           "circle-radius": 12,
           "circle-color": "#fffdf8",
+          "circle-stroke-width": 2,
+          "circle-stroke-color": "#5c3d8a",
+        },
+      });
+      map.addLayer({
+        id: "route-stops-approx",
+        type: "circle",
+        source: "route",
+        filter: ["all", ["==", ["geometry-type"], "Point"], ["==", ["get", "approx"], 1]],
+        paint: {
+          "circle-radius": 16,
+          "circle-color": "rgba(92, 61, 138, 0.18)",
           "circle-stroke-width": 2,
           "circle-stroke-color": "#5c3d8a",
         },
@@ -244,6 +271,10 @@ export function MapCanvas({
       });
       const pointLayers = ["school-points", "independent-points"];
       map.on("click", "independent-points", (event) => {
+        const urn = Number(event.features?.[0]?.properties?.u);
+        if (urn) onSelectRef.current(urn);
+      });
+      map.on("click", "bus-all-points", (event) => {
         const urn = Number(event.features?.[0]?.properties?.u);
         if (urn) onSelectRef.current(urn);
       });
@@ -375,8 +406,10 @@ export function MapCanvas({
       source?.setData(EMPTY);
       return;
     }
-    const ordered = [...routeStops].sort((a, b) => a.order - b.order);
-    const coordinates = ordered.map((stop) => [stop.lng, stop.lat] as [number, number]);
+    const plotted = [...routeStops]
+      .filter((stop) => stop.lat != null && stop.lng != null)
+      .sort((a, b) => a.order - b.order);
+    const coordinates = plotted.map((stop) => [stop.lng, stop.lat] as [number, number]);
     source?.setData({
       type: "FeatureCollection",
       features: [
@@ -389,17 +422,24 @@ export function MapCanvas({
               },
             ]
           : []),
-        ...ordered.map((stop) => ({
+        ...plotted.map((stop) => ({
           type: "Feature" as const,
-          properties: { order: stop.order, name: stop.name },
+          properties: { order: stop.order, name: stop.name, approx: stop.confidence === "到地区" ? 1 : 0 },
           geometry: { type: "Point" as const, coordinates: [stop.lng, stop.lat] as [number, number] },
         })),
       ],
     });
+    if (coordinates.length === 0) return;
     const bounds = new maplibregl.LngLatBounds(coordinates[0], coordinates[0]);
     for (const coord of coordinates) bounds.extend(coord);
     map.fitBounds(bounds, { padding: paddingRef.current, maxZoom: 14, duration: 800 });
   }, [routeStops, ready]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !ready) return;
+    (map.getSource("bus-all") as GeoJSONSource | undefined)?.setData(allStops);
+  }, [allStops, ready]);
 
   return <div ref={containerRef} className="map-root" aria-label="英格兰公立学校地图" />;
 }

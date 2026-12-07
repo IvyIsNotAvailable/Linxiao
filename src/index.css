@@ -376,6 +376,19 @@ a { color: var(--pine-deep); }
 .bus-routes li { display: flex; flex-direction: column; gap: 4px; padding: 8px 0; border-top: 1px solid #e0d6f0; }
 .bus-stops { margin-top: 4px; }
 .bus-stops li { padding: 4px 0; }
+.bus-stops li.approx { background: rgba(92, 61, 138, 0.08); }
+.status-label {
+  display: inline-block;
+  margin: 0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #5c3d8a;
+  color: #f7f3ea;
+  font-size: 12px;
+  font-weight: 700;
+}
+.nearby-bus { margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.ghost.on, .shortlist-button.on { background: #5c3d8a; color: #f7f3ea; border-color: #5c3d8a; }
 
 .legal-bar {
   position: absolute;

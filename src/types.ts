@@ -77,8 +77,10 @@ export interface Filters {
 export interface BusStop {
   order: number;
   name: string;
-  lat: number;
-  lng: number;
+  lat: number | null;
+  lng: number | null;
+  /** Original geocode_confidence string. Area-level stops are drawn as approximate. */
+  confidence: string;
   am: string;
   pm: string;
 }
@@ -87,9 +89,17 @@ export interface BusRoute {
   name: string;
   operator: string;
   notes: string;
-  sourceUrl: string;
+  sourceUrls: string[];
   lastChecked: string;
   stops: BusStop[];
+}
+
+export interface BusRecord {
+  name: string;
+  status: string;
+  statusLabel: string;
+  note: string;
+  routes: BusRoute[];
 }
 
 export interface Origin {

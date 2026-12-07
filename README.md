@@ -49,4 +49,4 @@ Contains public sector information licensed under the Open Government Licence v3
 
 ## 校车线路
 
-私立学校详情里有「校车线路」。站点来自 `public/bus-routes.json`，当前是空的 `{}`。格式和示例写在 `data/bus-routes/README.md`。`data/bus-routes/example.json` 只是格式样例，网站不会加载它，里面的站点不是真实校车。
+私立学校详情里的「校车线路」来自 `public/bus-routes.json`：2026-12-07 核对的大伦敦 419 所私立学校。有坐标的站点才会画到地图上；没有坐标的仍按原顺序写在名单里。定位只到地区的点画成空心圆。时刻表可能是上一学年的，页面会提示向学校确认。格式说明在 `data/bus-routes/README.md`。`data/bus-routes/example.json` 仍是样例，网站不会加载它。
