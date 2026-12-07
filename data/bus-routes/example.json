@@ -1,0 +1,40 @@
+{
+  "example": true,
+  "warning": "EXAMPLE ONLY. The website does not load this file. Every stop below is invented to show the JSON shape. Do not copy it into public/bus-routes.json as if it were a real route.",
+  "urn": null,
+  "routes": [
+    {
+      "name": "示例线路（不是真实校车）",
+      "operator": "示例运营商",
+      "notes": "格式示例。站点名称、时间和坐标都是编的，不对应任何学校。",
+      "source_url": "",
+      "last_checked": "2026-12-07",
+      "stops": [
+        {
+          "order": 1,
+          "name": "示例站 A（不是真实站点）",
+          "lat": 51.501,
+          "lng": -0.142,
+          "am_time": "07:30",
+          "pm_time": "16:10"
+        },
+        {
+          "order": 2,
+          "name": "示例站 B（不是真实站点）",
+          "lat": 51.503,
+          "lng": -0.135,
+          "am_time": "07:40",
+          "pm_time": "16:00"
+        },
+        {
+          "order": 3,
+          "name": "示例站 C（不是真实站点）",
+          "lat": 51.498,
+          "lng": -0.128,
+          "am_time": "07:50",
+          "pm_time": "15:50"
+        }
+      ]
+    }
+  ]
+}
