@@ -13,6 +13,8 @@ npm run dev
 
 开发服务器是 [http://127.0.0.1:4721](http://127.0.0.1:4721)。
 
+GitHub Pages 地址是 [https://ivyisnotavailable.github.io/Linxiao/](https://ivyisnotavailable.github.io/Linxiao/)。构建使用 Vite `base: '/Linxiao/'`，静态文件通过 `import.meta.env.BASE_URL` 读取。推到 `main` 后，`.github/workflows/deploy.yml` 用 GitHub Actions 发布 `dist/`。仓库 Settings → Pages → Source 需要选 GitHub Actions。
+
 静态站点：
 
 ```bash

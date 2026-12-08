@@ -61,7 +61,7 @@ export default function App() {
 
   useEffect(() => {
     const controller = new AbortController();
-    fetch("/schools.json", { signal: controller.signal })
+    fetch(`${import.meta.env.BASE_URL}schools.json`, { signal: controller.signal })
       .then((response) => {
         if (!response.ok) throw new Error(String(response.status));
         return response.json() as Promise<Dataset>;
@@ -78,7 +78,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    fetch("/bus-routes.json")
+    fetch(`${import.meta.env.BASE_URL}bus-routes.json`)
       .then((response) => (response.ok ? response.json() : {}))
       .then((payload) => setBusRecords(parseBusFile(payload)))
       .catch(() => setBusRecords({}));
