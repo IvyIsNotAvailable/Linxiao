@@ -399,6 +399,25 @@ a { color: var(--pine-deep); }
 }
 .school-hover .maplibregl-popup-tip { border-top-color: #fffdf8; }
 
+.school-chooser .maplibregl-popup-content {
+  padding: 8px;
+  border-radius: 12px;
+  background: #fffdf8;
+  color: #1c1915;
+  box-shadow: 0 8px 24px rgba(40, 28, 16, 0.2);
+}
+.chooser-list { display: grid; gap: 2px; max-height: 240px; overflow: auto; }
+.chooser-title { margin: 0 4px 4px; font-size: 12px; color: var(--muted); font-weight: 500; }
+.chooser-list button {
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-weight: 700;
+}
+.chooser-list button:hover { background: var(--paper); }
+
 .legal-bar {
   position: absolute;
   z-index: 32;
@@ -511,7 +530,15 @@ a { color: var(--pine-deep); }
 
 @media (min-width: 960px) {
   .maplibregl-ctrl-bottom-right { bottom: 44px; right: 12px; }
-  .topbar { right: auto; width: min(760px, calc(100% - 24px)); }
+  .topbar {
+    right: 16px;
+    width: auto;
+    flex-wrap: nowrap;
+  }
+  .topbar .brand,
+  .topbar .ghost,
+  .topbar .shortlist-button { flex-shrink: 0; }
+  .topbar .search-form { flex: 1 1 160px; }
   .toast { left: 428px; right: auto; width: 320px; top: 84px; }
   .panel, .panel.peek {
     top: 84px;

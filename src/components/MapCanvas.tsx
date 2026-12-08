@@ -195,11 +195,23 @@ export function MapCanvas({
           "text-field": ["get", "n"],
           "text-font": ["Noto Sans Regular"],
           "text-size": 12,
-          "text-offset": [0, 0.9],
-          "text-anchor": "top",
-          "text-max-width": 14,
-          "text-allow-overlap": true,
-          "text-padding": 1,
+          // Per-anchor offsets, not text-radial-offset: MapLibre 6 shifts
+          // radial-offset labels after the collision test, so nearby names
+          // still draw on top of each other.
+          "text-variable-anchor": ["top", "bottom", "left", "right"],
+          "text-variable-anchor-offset": [
+            "top", [0, 1.15],
+            "bottom", [0, 1.15],
+            "left", [1.15, 0],
+            "right", [1.15, 0],
+          ],
+          "text-justify": "auto",
+          "text-max-width": 12,
+          "text-allow-overlap": false,
+          "text-ignore-placement": false,
+          "text-overlap": "never",
+          "text-padding": 4,
+          "symbol-sort-key": ["to-number", ["get", "pri"]],
         },
         paint: {
           "text-color": "#1c1915",
@@ -281,21 +293,75 @@ export function MapCanvas({
         offset: 14,
         className: "school-hover",
       });
+      const chooser = new maplibregl.Popup({
+        closeButton: true,
+        closeOnClick: true,
+        offset: 16,
+        className: "school-chooser",
+        maxWidth: "320px",
+      });
       const showHover = (event: maplibregl.MapLayerMouseEvent) => {
-        const name = event.features?.[0]?.properties?.n;
-        if (!name) return;
-        hover.setLngLat(event.lngLat).setText(String(name)).addTo(map);
+        const names = String(event.features?.[0]?.properties?.names || event.features?.[0]?.properties?.n || "")
+          .split("\n")
+          .map((name) => name.trim())
+          .filter(Boolean);
+        if (!names.length) return;
+        const list = document.createElement("div");
+        for (const name of names) {
+          const line = document.createElement("div");
+          line.textContent = name;
+          list.appendChild(line);
+        }
+        hover.setLngLat(event.lngLat).setDOMContent(list).addTo(map);
       };
       const hideHover = () => hover.remove();
-      map.on("mousemove", "school-points", showHover);
-      map.on("mouseleave", "school-points", hideHover);
-      map.on("mousemove", "independent-points", showHover);
-      map.on("mouseleave", "independent-points", hideHover);
-
-      map.on("click", "school-points", (event) => {
-        const urn = Number(event.features?.[0]?.properties?.u);
+      const schoolLayers = ["school-labels", "school-points", "independent-points"] as const;
+      for (const layer of schoolLayers) {
+        map.on("mousemove", layer, showHover);
+        map.on("mouseleave", layer, hideHover);
+      }
+      let lastClick: Event | null = null;
+      const openSchool = (event: maplibregl.MapLayerMouseEvent) => {
+        if (event.originalEvent === lastClick) return;
+        lastClick = event.originalEvent;
+        const props = event.features?.[0]?.properties;
+        if (!props) return;
+        hideHover();
+        chooser.remove();
+        const count = Number(props.g ?? 1);
+        if (count > 1) {
+          const urns = String(props.urns ?? "").split(",").map((item) => Number(item));
+          const names = String(props.names ?? "").split("\n");
+          const schools = urns.flatMap((urn, index) => {
+            const name = (names[index] ?? "").trim();
+            return urn && name ? [{ urn, name }] : [];
+          });
+          const lngLat = event.lngLat;
+          window.setTimeout(() => {
+            const root = document.createElement("div");
+            root.className = "chooser-list";
+            const title = document.createElement("p");
+            title.className = "chooser-title";
+            title.textContent = `同一位置 · ${schools.length} 所`;
+            root.appendChild(title);
+            for (const school of schools) {
+              const button = document.createElement("button");
+              button.type = "button";
+              button.textContent = school.name;
+              button.addEventListener("click", () => {
+                chooser.remove();
+                onSelectRef.current(school.urn);
+              });
+              root.appendChild(button);
+            }
+            chooser.setLngLat(lngLat).setDOMContent(root).addTo(map);
+          }, 0);
+          return;
+        }
+        const urn = Number(props.u);
         if (urn) onSelectRef.current(urn);
-      });
+      };
+      for (const layer of schoolLayers) map.on("click", layer, openSchool);
       map.on("click", "clusters", (event) => {
         const feature = event.features?.[0];
         const clusterId = feature?.properties?.cluster_id;
@@ -309,11 +375,7 @@ export function MapCanvas({
           });
         }).catch(() => undefined);
       });
-      const pointLayers = ["school-points", "independent-points"];
-      map.on("click", "independent-points", (event) => {
-        const urn = Number(event.features?.[0]?.properties?.u);
-        if (urn) onSelectRef.current(urn);
-      });
+      const pointLayers = ["school-points", "independent-points", "school-labels"];
       map.on("click", "bus-all-points", (event) => {
         const urn = Number(event.features?.[0]?.properties?.u);
         if (urn) onSelectRef.current(urn);

@@ -53,13 +53,107 @@ export function circleFeature(
   };
 }
 
+/** Schools closer than this share one map marker. Search results stay separate. */
+const GROUP_METRES = 15;
+
+/**
+ * Lower values are placed first and win label collisions.
+ * State secondaries, then other non-nursery schools, beat nurseries.
+ */
+export function schoolLabelPriority(school: School): number {
+  const nursery = school.hi != null && school.hi <= 5;
+  if (nursery) return school.sec === "in" ? 50 : 60;
+  if (school.sec === "st" && school.ph === "s") return 0;
+  if (school.sec === "in") return 10;
+  if (school.ph === "a" || school.ph === "s") return 20;
+  return 30;
+}
+
+function byRelevance(a: School, b: School): number {
+  const priority = schoolLabelPriority(a) - schoolLabelPriority(b);
+  if (priority !== 0) return priority;
+  return a.n.localeCompare(b.n, "en");
+}
+
+function groupNearby(schools: School[]): School[][] {
+  const count = schools.length;
+  const parent = Array.from({ length: count }, (_, index) => index);
+  const find = (index: number): number => {
+    let cursor = index;
+    while (parent[cursor] !== cursor) {
+      parent[cursor] = parent[parent[cursor]];
+      cursor = parent[cursor];
+    }
+    return cursor;
+  };
+  const union = (left: number, right: number) => {
+    const a = find(left);
+    const b = find(right);
+    if (a !== b) parent[a] = b;
+  };
+
+  const buckets = new Map<string, number[]>();
+  const cellOf = (school: School): [number, number] => {
+    const latM = school.lat * 111320;
+    const lngM = school.lng * 111320 * Math.cos((school.lat * Math.PI) / 180);
+    return [Math.floor(latM / GROUP_METRES), Math.floor(lngM / GROUP_METRES)];
+  };
+  for (let index = 0; index < count; index += 1) {
+    const [cy, cx] = cellOf(schools[index]);
+    const key = `${cy}:${cx}`;
+    const list = buckets.get(key);
+    if (list) list.push(index);
+    else buckets.set(key, [index]);
+  }
+  for (let index = 0; index < count; index += 1) {
+    const school = schools[index];
+    const [cy, cx] = cellOf(school);
+    for (let dy = -1; dy <= 1; dy += 1) {
+      for (let dx = -1; dx <= 1; dx += 1) {
+        const list = buckets.get(`${cy + dy}:${cx + dx}`);
+        if (!list) continue;
+        for (const other of list) {
+          if (other <= index) continue;
+          const metres = distanceKm(school.lat, school.lng, schools[other].lat, schools[other].lng) * 1000;
+          if (metres < GROUP_METRES) union(index, other);
+        }
+      }
+    }
+  }
+
+  const groups = new Map<number, School[]>();
+  for (let index = 0; index < count; index += 1) {
+    const root = find(index);
+    const list = groups.get(root);
+    if (list) list.push(schools[index]);
+    else groups.set(root, [schools[index]]);
+  }
+  return [...groups.values()];
+}
+
 export function toFeatureCollection(schools: School[]): FeatureCollection {
   return {
     type: "FeatureCollection",
-    features: schools.map((school) => ({
-      type: "Feature",
-      properties: { u: school.u, n: school.n, rt: school.rt || "n", sec: school.sec },
-      geometry: { type: "Point", coordinates: [school.lng, school.lat] },
-    })),
+    features: groupNearby(schools).map((group) => {
+      const ordered = [...group].sort(byRelevance);
+      const lead = ordered[0];
+      const extra = ordered.length - 1;
+      const lng = ordered.reduce((sum, school) => sum + school.lng, 0) / ordered.length;
+      const lat = ordered.reduce((sum, school) => sum + school.lat, 0) / ordered.length;
+      return {
+        type: "Feature" as const,
+        properties: {
+          u: lead.u,
+          n: extra > 0 ? `${lead.n} +${extra}` : lead.n,
+          names: ordered.map((school) => school.n).join("\n"),
+          urns: ordered.map((school) => school.u).join(","),
+          g: ordered.length,
+          rt: lead.rt || "n",
+          sec: lead.sec,
+          pri: schoolLabelPriority(lead),
+        },
+        geometry: { type: "Point" as const, coordinates: [lng, lat] },
+      };
+    }),
   };
 }
