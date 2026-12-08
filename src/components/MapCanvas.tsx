@@ -87,7 +87,8 @@ export function MapCanvas({
         type: "geojson",
         data: EMPTY,
         cluster: true,
-        clusterRadius: 46,
+        clusterRadius: 42,
+        // Clusters stop at zoom 14, which is when name labels appear.
         clusterMaxZoom: 13,
       });
       map.addSource("circles", { type: "geojson", data: EMPTY });
@@ -185,6 +186,28 @@ export function MapCanvas({
         },
       });
       map.addLayer({
+        id: "school-labels",
+        type: "symbol",
+        source: "schools",
+        minzoom: 14,
+        filter: ["!", ["has", "point_count"]],
+        layout: {
+          "text-field": ["get", "n"],
+          "text-font": ["Noto Sans Regular"],
+          "text-size": 12,
+          "text-offset": [0, 0.9],
+          "text-anchor": "top",
+          "text-max-width": 14,
+          "text-allow-overlap": true,
+          "text-padding": 1,
+        },
+        paint: {
+          "text-color": "#1c1915",
+          "text-halo-color": "#fffdf8",
+          "text-halo-width": 1.6,
+        },
+      });
+      map.addLayer({
         id: "bus-all-points",
         type: "circle",
         source: "bus-all",
@@ -251,6 +274,23 @@ export function MapCanvas({
           "circle-stroke-color": "#c4492c",
         },
       });
+
+      const hover = new maplibregl.Popup({
+        closeButton: false,
+        closeOnClick: false,
+        offset: 14,
+        className: "school-hover",
+      });
+      const showHover = (event: maplibregl.MapLayerMouseEvent) => {
+        const name = event.features?.[0]?.properties?.n;
+        if (!name) return;
+        hover.setLngLat(event.lngLat).setText(String(name)).addTo(map);
+      };
+      const hideHover = () => hover.remove();
+      map.on("mousemove", "school-points", showHover);
+      map.on("mouseleave", "school-points", hideHover);
+      map.on("mousemove", "independent-points", showHover);
+      map.on("mouseleave", "independent-points", hideHover);
 
       map.on("click", "school-points", (event) => {
         const urn = Number(event.features?.[0]?.properties?.u);
@@ -391,7 +431,7 @@ export function MapCanvas({
     if (camera.kind === "school" && camera.lat != null && camera.lng != null) {
       map.easeTo({
         center: [camera.lng, camera.lat],
-        zoom: Math.max(map.getZoom(), 14),
+        zoom: Math.max(map.getZoom(), 15),
         padding: pad,
         duration: 650,
       });

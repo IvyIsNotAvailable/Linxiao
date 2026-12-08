@@ -58,7 +58,7 @@ export function toFeatureCollection(schools: School[]): FeatureCollection {
     type: "FeatureCollection",
     features: schools.map((school) => ({
       type: "Feature",
-      properties: { u: school.u, rt: school.rt || "n", sec: school.sec },
+      properties: { u: school.u, n: school.n, rt: school.rt || "n", sec: school.sec },
       geometry: { type: "Point", coordinates: [school.lng, school.lat] },
     })),
   };

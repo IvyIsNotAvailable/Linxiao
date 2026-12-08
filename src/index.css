@@ -389,6 +389,15 @@ a { color: var(--pine-deep); }
 }
 .nearby-bus { margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 .ghost.on, .shortlist-button.on { background: #5c3d8a; color: #f7f3ea; border-color: #5c3d8a; }
+.school-hover .maplibregl-popup-content {
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1c1915;
+  box-shadow: 0 4px 14px rgba(40, 28, 16, 0.18);
+}
+.school-hover .maplibregl-popup-tip { border-top-color: #fffdf8; }
 
 .legal-bar {
   position: absolute;

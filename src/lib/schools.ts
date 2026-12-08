@@ -24,6 +24,7 @@ export function schoolsWithin(
   const ranked: RankedSchool[] = [];
   for (const school of schools) {
     const km = distanceKm(origin.lat, origin.lng, school.lat, school.lng);
+    // Inclusive: a school exactly radiusKm away is kept.
     if (km <= radiusKm + 1e-9) ranked.push({ school, km });
   }
   ranked.sort((a, b) => a.km - b.km || a.school.n.localeCompare(b.school.n));

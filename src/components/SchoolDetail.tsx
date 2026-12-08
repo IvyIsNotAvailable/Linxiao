@@ -1,5 +1,6 @@
 import type { BusRecord, Origin, School } from "../types";
 import { stopIsApproximate, stopIsPlotted } from "../lib/bus";
+import { aliasesFor } from "../lib/names";
 import { ratingKey } from "../types";
 import {
   PHASE_LABEL,
@@ -48,6 +49,7 @@ export function SchoolDetail({
 }: Props) {
   const key = ratingKey(school);
   const independent = school.sec === "in";
+  const aliases = aliasesFor(school.u);
   const km = origin ? distanceKm(origin.lat, origin.lng, school.lat, school.lng) : null;
   const boarding = boardingLabel(school.bo);
   const inspectorate = inspectorateLabel(school.ins);
@@ -63,9 +65,12 @@ export function SchoolDetail({
       </div>
       <h2>{school.n}</h2>
       <p className="urn">
-        URN {school.u}
+        教育部登记名 · URN {school.u}
         {independent ? " · 私立" : " · 公立"}
       </p>
+      {aliases.length > 0 && (
+        <p className="detail-note">也被称为 {aliases.join("、")}。上方英文校名是教育部登记名。</p>
+      )}
       <p className="rating-line">
         <span className="rating-pill" style={{ background: RATING_COLOR[key] }}>
           {RATING_LABEL[key]}

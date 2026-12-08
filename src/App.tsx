@@ -5,6 +5,7 @@ import { Panel } from "./components/Panel";
 import { ShortlistDrawer } from "./components/ShortlistDrawer";
 import { CompareView } from "./components/CompareView";
 import { allPlottedStops, busStopsNear, parseBusFile } from "./lib/bus";
+import { searchSchoolsByName } from "./lib/names";
 import { toFeatureCollection } from "./lib/geo";
 import { lookupPostcode, outsideEnglandNote } from "./lib/postcode";
 import { matchesFilters, schoolsWithin } from "./lib/schools";
@@ -24,6 +25,7 @@ export default function App() {
   const [data, setData] = useState<Dataset | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [query, setQuery] = useState("");
+  const [nameQuery, setNameQuery] = useState("");
   const [origin, setOrigin] = useState<Origin | null>(null);
   const [searching, setSearching] = useState(false);
   const [searchError, setSearchError] = useState<string | null>(null);
@@ -123,13 +125,17 @@ export default function App() {
     [filtered, origin, filters.radiusKm],
   );
 
-  const mapSchools = useMemo(
-    () => (ranked ? ranked.map((item) => item.school) : filtered),
-    [ranked, filtered],
-  );
-  const geo = useMemo(() => (data ? toFeatureCollection(mapSchools) : EMPTY_GEO), [data, mapSchools]);
-
   const selected = selectedUrn != null ? (byUrn.get(selectedUrn) ?? null) : null;
+  const mapSchools = useMemo(() => {
+    const base = ranked ? ranked.map((item) => item.school) : filtered;
+    if (selected && !base.some((school) => school.u === selected.u)) return [selected, ...base];
+    return base;
+  }, [ranked, filtered, selected]);
+  const geo = useMemo(() => (data ? toFeatureCollection(mapSchools) : EMPTY_GEO), [data, mapSchools]);
+  const nameHits = useMemo(
+    () => searchSchoolsByName(data?.schools ?? [], nameQuery),
+    [data, nameQuery],
+  );
   const savedUrns = useMemo(() => new Set(shortlist?.urns ?? []), [shortlist]);
   const shortlistSchools = (shortlist?.urns ?? [])
     .map((urn) => byUrn.get(urn))
@@ -299,6 +305,25 @@ export default function App() {
             </button>
           )}
         </form>
+        <form className="search-form" onSubmit={(event) => event.preventDefault()}>
+          <label className="sr-only" htmlFor="school-name">
+            学校名称
+          </label>
+          <input
+            id="school-name"
+            value={nameQuery}
+            onChange={(event) => setNameQuery(event.target.value)}
+            placeholder="学校名称，例如 Eaton House Belgravia"
+            autoCorrect="off"
+            spellCheck={false}
+            enterKeyHint="search"
+          />
+          {nameQuery && (
+            <button type="button" className="ghost" onClick={() => setNameQuery("")}>
+              清除
+            </button>
+          )}
+        </form>
         <button
           type="button"
           className={`ghost shortlist-button ${showAllStops ? "on" : ""}`}
@@ -338,6 +363,7 @@ export default function App() {
         showSchoolCircle={schoolCircle}
         bus={selectedBus}
         nearbyBuses={nearbyBuses}
+        nameHits={nameHits}
         activeRoute={activeRoute && selected && activeRoute.urn === selected.u ? activeRoute.index : null}
         onToggleSchoolCircle={setSchoolCircle}
         onShowRoute={(index) => {

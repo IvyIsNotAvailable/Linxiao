@@ -1,8 +1,9 @@
 import type { BusRecord, DatasetMeta, Filters, Origin, Phase, RatingKey, School, SchoolType, Sector } from "../types";
 import type { NearbyBusStop } from "../lib/bus";
+import type { NameHit } from "../lib/names";
 import { PHASES, RADIUS_OPTIONS, RATINGS, SECTORS, TYPES, ratingKey } from "../types";
 import { PHASE_LABEL, RATING_COLOR, RATING_LABEL, SECTOR_LABEL, TYPE_LABEL, ageLabel } from "../labels";
-import { formatDistance } from "../lib/geo";
+import { distanceKm, formatDistance } from "../lib/geo";
 import type { RankedSchool } from "../lib/schools";
 import { SchoolDetail } from "./SchoolDetail";
 
@@ -29,6 +30,7 @@ interface Props {
   showSchoolCircle: boolean;
   bus: BusRecord | null;
   nearbyBuses: NearbyBusStop[];
+  nameHits: NameHit[];
   activeRoute: number | null;
   onToggleSchoolCircle: (on: boolean) => void;
   onShowRoute: (index: number) => void;
@@ -61,6 +63,7 @@ export function Panel(props: Props) {
     showSchoolCircle,
     bus,
     nearbyBuses,
+    nameHits,
     activeRoute,
     onToggleSchoolCircle,
     onShowRoute,
@@ -230,6 +233,34 @@ export function Panel(props: Props) {
             />
           ) : (
             <>
+              {nameHits.length > 0 && (
+                <div className="nearby-bus">
+                  <p className="result-count">名称匹配 · {nameHits.length} 所</p>
+                  <ul className="school-list">
+                    {nameHits.map((hit) => (
+                      <li key={hit.school.u}>
+                        <button type="button" className="school-row" onClick={() => onSelect(hit.school.u)}>
+                          {hit.school.sec === "in" ? (
+                            <span className="diamond" aria-hidden="true">◆</span>
+                          ) : (
+                            <span className="dot" style={{ background: RATING_COLOR[ratingKey(hit.school)] }} />
+                          )}
+                          <span className="school-copy">
+                            <span className="school-name">{hit.school.n}</span>
+                            <span className="school-meta">
+                              {hit.matchedAlias ? `别名 ${hit.matchedAlias} · ` : ""}
+                              {PHASE_LABEL[hit.school.ph]} · {hit.school.pc}
+                              {origin
+                                ? ` · ${formatDistance(distanceKm(origin.lat, origin.lng, hit.school.lat, hit.school.lng))}`
+                                : ""}
+                            </span>
+                          </span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
               {origin && nearbyBuses.length > 0 && (
                 <div className="nearby-bus">
                   <p className="result-count">校车停在这附近的私立学校 · {nearbyBuses.length} 所</p>
