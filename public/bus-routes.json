@@ -1425,17 +1425,891 @@
   "name": "Streatham & Clapham High School GDST",
   "postcode": "SW16 1AW",
   "website": "www.schs.gdst.net",
-  "status": "no_detail",
-  "status_label": "无站点明细",
-  "note": "官网称有多条小巴线路，线路和站点在 Vectare 订票网站（未访问）",
+  "status": "stops",
+  "status_label": "有站点明细",
+  "note": "Streatham & Clapham High School Bus Services（Vectare）2026-27：站点、时刻与坐标来自 Vectare 公开线路页/时刻表/站点弹窗",
   "routes": [
    {
-    "name": "（线路名称未公开）",
+    "name": "Streatham Common (via Norwood)",
     "operator": "Vectare（第三方）",
-    "notes": "官网称有多条小巴线路，线路和站点在 Vectare 订票网站（未访问）",
-    "source_url": "https://schs.gdst.net/information/travel/",
-    "last_checked": "2026-12-07",
-    "stops": []
+    "notes": "Streatham & Clapham High School Bus Services（Vectare，2026-27）线路页「Streatham Common (via Norwood)」；经纬度来自 Vectare 公开站点弹窗（/popup/<id>）内嵌坐标",
+    "source_url": "https://schs.vectare.co.uk/route_timetable/21596/",
+    "last_checked": "2026-12-08",
+    "stops": [
+     {
+      "order": 1,
+      "name": "Leigham Court Road (corner of) St Julian’s Farm Road / Leigham Court Road (corner of) St Julian’s Farm Road",
+      "am_time": "07:39",
+      "pm_time": "16:45",
+      "lat": 51.428434,
+      "lng": -0.114462,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 2,
+      "name": "Crown Point / Beulah Hill (Stop CS)",
+      "am_time": "07:46",
+      "pm_time": "16:40",
+      "lat": 51.42172,
+      "lng": -0.10629,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 3,
+      "name": "Norbury Hill (corner of) Hollman Gardens / Norbury Hill (corner of) Hollman Gardens",
+      "am_time": "07:49",
+      "pm_time": "16:35",
+      "lat": 51.418323,
+      "lng": -0.106852,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 4,
+      "name": "Covington Way / Gibons Hill",
+      "am_time": "07:51",
+      "pm_time": "16:33",
+      "lat": 51.416731,
+      "lng": -0.113606,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 5,
+      "name": "Baldry Gardens (corner of) Copley Park / Baldry Gardens (corner of) Copley Park",
+      "am_time": "07:52",
+      "pm_time": "16:30",
+      "lat": 51.420414,
+      "lng": -0.121966,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 6,
+      "name": "Baldry Gardens Practice / Baldry Gardens Practice",
+      "am_time": "07:57",
+      "pm_time": "16:25",
+      "lat": 51.418625,
+      "lng": -0.127189,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 7,
+      "name": "Streatham Station (Stop SC)",
+      "am_time": "07:59",
+      "pm_time": "16:20",
+      "lat": 51.424948,
+      "lng": -0.130838,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 8,
+      "name": "Streatham & Clapham High School",
+      "am_time": "08:08",
+      "pm_time": "16:10",
+      "lat": 51.435267,
+      "lng": -0.137164,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     }
+    ]
+   },
+   {
+    "name": "Earlsfield",
+    "operator": "Vectare（第三方）",
+    "notes": "Streatham & Clapham High School Bus Services（Vectare，2026-27）线路页「Earlsfield」；经纬度来自 Vectare 公开站点弹窗（/popup/<id>）内嵌坐标",
+    "source_url": "https://schs.vectare.co.uk/route_timetable/21597/",
+    "last_checked": "2026-12-08",
+    "stops": [
+     {
+      "order": 1,
+      "name": "Spencer Park (Stop SU) / Spencer Park (Stop N)",
+      "am_time": "07:10",
+      "pm_time": "16:44",
+      "lat": 51.458331,
+      "lng": -0.174141,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 2,
+      "name": "Heathfield Road (Stop SW) / Heathfield Road (Stop L)",
+      "am_time": "07:12",
+      "pm_time": "16:39",
+      "lat": 51.452557,
+      "lng": -0.179293,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 3,
+      "name": "Inman Road (Stop M) / Earlsfield road corner Winfrith Road",
+      "am_time": "07:20",
+      "pm_time": "16:35",
+      "lat": 51.445943,
+      "lng": -0.185399,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 4,
+      "name": "Earlsfield Station Stop D / Earlsfield Station Stop C",
+      "am_time": "07:28",
+      "pm_time": "16:32",
+      "lat": 51.441229,
+      "lng": -0.187097,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 5,
+      "name": "Burntwood Lane (Stop SG) / Waldron Road (Stop SE)",
+      "am_time": "07:30",
+      "pm_time": "16:30",
+      "lat": 51.435804,
+      "lng": -0.186247,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 6,
+      "name": "Tilehurst Road",
+      "am_time": "07:40",
+      "pm_time": "16:25",
+      "lat": 51.440829,
+      "lng": -0.17458,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 7,
+      "name": "Endersham Chestnut Grove",
+      "am_time": "07:48",
+      "pm_time": "16:18",
+      "lat": 51.445196,
+      "lng": -0.154495,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 8,
+      "name": "Ramsden Road - Waitrose Balham High Road",
+      "am_time": "07:50",
+      "pm_time": "16:17",
+      "lat": 51.445237,
+      "lng": -0.151724,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 9,
+      "name": "Balham Station (Stop C) / Balham Station (Stop B)",
+      "am_time": "07:54",
+      "pm_time": "16:15",
+      "lat": 51.443,
+      "lng": -0.1534,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 10,
+      "name": "Ritherdon Road (corner of) Manville Road / Ritherdon Road (corner of) Manville Road",
+      "am_time": "07:55",
+      "pm_time": "16:15",
+      "lat": 51.437743,
+      "lng": -0.153387,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 11,
+      "name": "Streatham & Clapham High School",
+      "am_time": "08:00",
+      "pm_time": "16:10",
+      "lat": 51.435267,
+      "lng": -0.137164,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     }
+    ]
+   },
+   {
+    "name": "Wandsworth",
+    "operator": "Vectare（第三方）",
+    "notes": "Streatham & Clapham High School Bus Services（Vectare，2026-27）线路页「Wandsworth」；经纬度来自 Vectare 公开站点弹窗（/popup/<id>）内嵌坐标",
+    "source_url": "https://schs.vectare.co.uk/route_timetable/21598/",
+    "last_checked": "2026-12-08",
+    "stops": [
+     {
+      "order": 1,
+      "name": "Wandsworth Plain (Stop G) / Wandsworth Plain (Stop G)",
+      "am_time": "07:30",
+      "pm_time": "16:45",
+      "lat": 51.458128,
+      "lng": -0.195309,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 2,
+      "name": "Allfarthing Lane (outside) Mehmet’s Café / Allfarthing Lane (opposite) Mehmet’s Café",
+      "am_time": "07:35",
+      "pm_time": "16:40",
+      "lat": 51.453761,
+      "lng": -0.184716,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 3,
+      "name": "County Arms (stop ST)",
+      "am_time": "07:40",
+      "pm_time": "16:35",
+      "lat": 51.449934,
+      "lng": -0.173814,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 4,
+      "name": "Eatonville Road (Stop T) /Eatonville Road (Stop S)",
+      "am_time": "07:50",
+      "pm_time": "16:25",
+      "lat": 51.438478,
+      "lng": -0.162789,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 5,
+      "name": "Montana Road (Stop K) / Montana Road (Stop L)",
+      "am_time": "08:00",
+      "pm_time": "16:20",
+      "lat": 51.433384,
+      "lng": -0.154548,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 6,
+      "name": "Streatham & Clapham High School",
+      "am_time": "08:10",
+      "pm_time": "16:10",
+      "lat": 51.435267,
+      "lng": -0.137164,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     }
+    ]
+   },
+   {
+    "name": "Battersea (via Clapham Central)",
+    "operator": "Vectare（第三方）",
+    "notes": "Streatham & Clapham High School Bus Services（Vectare，2026-27）线路页「Battersea (via Clapham Central)」；经纬度来自 Vectare 公开站点弹窗（/popup/<id>）内嵌坐标",
+    "source_url": "https://schs.vectare.co.uk/route_timetable/21599/",
+    "last_checked": "2026-12-08",
+    "stops": [
+     {
+      "order": 1,
+      "name": "Battersea Medical Centre Stop M / Battersea Medical Centre Stop G",
+      "am_time": "07:30",
+      "pm_time": "16:45",
+      "lat": 51.476182,
+      "lng": -0.148976,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 2,
+      "name": "Falcon Grove (Bus Stop) / Battersea High Street (Stop LK)",
+      "am_time": "07:37",
+      "pm_time": "16:38",
+      "lat": 51.468051,
+      "lng": -0.170614,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 3,
+      "name": "Strath Terrace (Plough Road) / Strath Terrace (Plough Road)",
+      "am_time": "07:42",
+      "pm_time": "16:33",
+      "lat": 51.462044,
+      "lng": -0.174079,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 4,
+      "name": "Salcott Road (AM) / Northcote Road (Bus Stop Darley Road) (PM)",
+      "am_time": "07:45",
+      "pm_time": "16:28",
+      "lat": 51.457844,
+      "lng": -0.16597,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 5,
+      "name": "Broomwood Road (opposite Montholme Road) (AM only)",
+      "am_time": "07:47",
+      "pm_time": null,
+      "lat": 51.453641,
+      "lng": -0.163363,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 6,
+      "name": "Broomwood Road (corner of) Devereux Road (PM only)",
+      "am_time": null,
+      "pm_time": "16:25",
+      "lat": 51.453982,
+      "lng": -0.161643,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 7,
+      "name": "Bromwood Road (Methodist Church) (PM ONLY)",
+      "am_time": null,
+      "pm_time": "16:24",
+      "lat": 51.454809,
+      "lng": -0.157749,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 8,
+      "name": "Alderbrook Road (Stop SQ) /Alderbrook Road (Stop SP)",
+      "am_time": "07:52",
+      "pm_time": "16:20",
+      "lat": 51.449197,
+      "lng": -0.147938,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 9,
+      "name": "Ritherdon Road (corner of) Manville Road / Ritherdon Road (corner of) Manville Road",
+      "am_time": "08:00",
+      "pm_time": null,
+      "lat": 51.437743,
+      "lng": -0.153387,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 10,
+      "name": "Streatham & Clapham High School",
+      "am_time": "08:05",
+      "pm_time": "16:10",
+      "lat": 51.435267,
+      "lng": -0.137164,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     }
+    ]
+   },
+   {
+    "name": "Southfields",
+    "operator": "Vectare（第三方）",
+    "notes": "Streatham & Clapham High School Bus Services（Vectare，2026-27）线路页「Southfields」；经纬度来自 Vectare 公开站点弹窗（/popup/<id>）内嵌坐标",
+    "source_url": "https://schs.vectare.co.uk/route_timetable/21600/",
+    "last_checked": "2026-12-08",
+    "stops": [
+     {
+      "order": 1,
+      "name": "Southfields Station (opposite) Lay-By / Southfields Station (Stop C - Replingham Road)",
+      "am_time": "07:26",
+      "pm_time": "16:43",
+      "lat": 51.445263,
+      "lng": -0.206206,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 2,
+      "name": "Lavenham Road (corner of) Clonmore Street / Lavenham Road (corner of) Clonmore Street",
+      "am_time": "07:29",
+      "pm_time": "16:40",
+      "lat": 51.442108,
+      "lng": -0.203196,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 3,
+      "name": "Revelstoke Road (corner of Merton Road) / Penwith Road (Stop K)",
+      "am_time": "07:33",
+      "pm_time": "16:36",
+      "lat": 51.440035,
+      "lng": -0.197044,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 4,
+      "name": "Pitt Crescent (Stop HP) / Pitt Crescent (Stop HH)",
+      "am_time": "07:35",
+      "pm_time": "16:33",
+      "lat": 51.431019,
+      "lng": -0.193183,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 5,
+      "name": "Fountain Road (corner of) Blackshaw Road / Lambeth Cemetery (Stop HJ)",
+      "am_time": "07:42",
+      "pm_time": "16:31",
+      "lat": 51.427594,
+      "lng": -0.179883,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 6,
+      "name": "Tooting Broadway Station (Stop M) / Garratt Lane (Stop N)",
+      "am_time": "07:44",
+      "pm_time": "16:27",
+      "lat": 51.428473,
+      "lng": -0.168872,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 7,
+      "name": "Lynwood Road (Stop N) /Lynwood Road (Stop P)",
+      "am_time": "07:53",
+      "pm_time": "16:22",
+      "lat": 51.433467,
+      "lng": -0.163263,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 8,
+      "name": "Ritherdon Road",
+      "am_time": "07:59",
+      "pm_time": "16:20",
+      "lat": 51.437589,
+      "lng": -0.151868,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 9,
+      "name": "Streatham & Clapham High School",
+      "am_time": "08:04",
+      "pm_time": "16:10",
+      "lat": 51.435267,
+      "lng": -0.137164,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     }
+    ]
+   },
+   {
+    "name": "Stockwell (via Clapham Common)",
+    "operator": "Vectare（第三方）",
+    "notes": "Streatham & Clapham High School Bus Services（Vectare，2026-27）线路页「Stockwell (via Clapham Common)」；经纬度来自 Vectare 公开站点弹窗（/popup/<id>）内嵌坐标",
+    "source_url": "https://schs.vectare.co.uk/route_timetable/21601/",
+    "last_checked": "2026-12-08",
+    "stops": [
+     {
+      "order": 1,
+      "name": "Binfield Road, Stockwell Bus Garage (Stop N) / Lansdowne Way, Stockwell Bus Garage (Stop P)",
+      "am_time": "07:30",
+      "pm_time": "16:47",
+      "lat": 51.474288,
+      "lng": -0.125423,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 2,
+      "name": "Wandsworth Road Station (Stop Z) (AM ONLY)",
+      "am_time": "07:33",
+      "pm_time": null,
+      "lat": 51.470868,
+      "lng": -0.137735,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 3,
+      "name": "Union Road, Union Road (Stop M) (PM ONLY)",
+      "am_time": null,
+      "pm_time": "16:43",
+      "lat": 51.471939,
+      "lng": -0.135839,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 4,
+      "name": "Wandsworth Road, Silverthorne Road (Stop D) / Wandsworth Road, St Rule Street (Stop K)",
+      "am_time": "07:35",
+      "pm_time": "16:36",
+      "lat": 51.468422,
+      "lng": -0.143766,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 5,
+      "name": "Victoria Mews (off Victoria Rise) AM/ Royal Trinity Hospice PM",
+      "am_time": "07:38",
+      "pm_time": "16:32",
+      "lat": 51.462105,
+      "lng": -0.147694,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 6,
+      "name": "Forthbridge Road (Stop X) /Forthbridge Road (Stop U)",
+      "am_time": "07:42",
+      "pm_time": "16:30",
+      "lat": 51.46122,
+      "lng": -0.15449,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 7,
+      "name": "Thurleigh Road / Wroughton Road",
+      "am_time": "07:49",
+      "pm_time": "16:19",
+      "lat": 51.452119,
+      "lng": -0.158015,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 8,
+      "name": "Broomwood Road (near) Clapham Common / Broomwood Road (near) Clapham Common",
+      "am_time": "07:46",
+      "pm_time": "16:23",
+      "lat": 51.456657,
+      "lng": -0.153955,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 9,
+      "name": "Bracken Avenue (Stop ST)/ Bracken Avenue (corner of) Nightingale Lane",
+      "am_time": "07:51",
+      "pm_time": "16:17",
+      "lat": 51.451231,
+      "lng": -0.153896,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 10,
+      "name": "Temperley Road (corner of) Bracken Avenue (PM ONLY)",
+      "am_time": null,
+      "pm_time": "16:15",
+      "lat": 51.449221,
+      "lng": -0.152797,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 11,
+      "name": "Streatham & Clapham High School",
+      "am_time": "08:00",
+      "pm_time": "16:10",
+      "lat": 51.435267,
+      "lng": -0.137164,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     }
+    ]
+   },
+   {
+    "name": "Brixton",
+    "operator": "Vectare（第三方）",
+    "notes": "Streatham & Clapham High School Bus Services（Vectare，2026-27）线路页「Brixton」；经纬度来自 Vectare 公开站点弹窗（/popup/<id>）内嵌坐标",
+    "source_url": "https://schs.vectare.co.uk/route_timetable/21602/",
+    "last_checked": "2026-12-08",
+    "stops": [
+     {
+      "order": 1,
+      "name": "AM: Acre Lane, Solon Road (Stop C) | PM: Acre Lane, Solon Road (Stop F)",
+      "am_time": "07:22",
+      "pm_time": "16:57",
+      "lat": 51.459518,
+      "lng": -0.124589,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 2,
+      "name": "Abbeville Rd (corner of Briarwood Rd)",
+      "am_time": "07:27",
+      "pm_time": null,
+      "lat": 51.458514,
+      "lng": -0.134103,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 3,
+      "name": "Elms Road (corner of) Abbeville Road / Elms Road (corner of) Abbeville Road",
+      "am_time": "07:32",
+      "pm_time": "16:50",
+      "lat": 51.455702,
+      "lng": -0.138617,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 4,
+      "name": "Lynette Avenue (Stop SE) /Lynette Avenue (Stop SF)",
+      "am_time": "07:38",
+      "pm_time": "16:41",
+      "lat": 51.454435,
+      "lng": -0.145927,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 5,
+      "name": "The Pavement (PM) Only",
+      "am_time": null,
+      "pm_time": "16:45",
+      "lat": 51.463804,
+      "lng": -0.138849,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 6,
+      "name": "Broomwood Road / Alfriston Road",
+      "am_time": "07:44",
+      "pm_time": "16:35",
+      "lat": 51.45522,
+      "lng": -0.15783,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 7,
+      "name": "Broomwood Road (corner of Devereux Rd) AM ONLY / Broomwood Road (opposite Montholme Rd) PM ONLY",
+      "am_time": "07:45",
+      "pm_time": "16:34",
+      "lat": 51.4541,
+      "lng": -0.161665,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 8,
+      "name": "Bolingbroke Grove (Stop L) /Bolingbroke Grove (Stop K)",
+      "am_time": "07:48",
+      "pm_time": "16:29",
+      "lat": 51.44862,
+      "lng": -0.16268,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 9,
+      "name": "Hildreth Street Market",
+      "am_time": null,
+      "pm_time": "16:20",
+      "lat": 51.444518,
+      "lng": -0.1523,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 10,
+      "name": "Streatham & Clapham High School",
+      "am_time": "08:05",
+      "pm_time": "16:10",
+      "lat": 51.435267,
+      "lng": -0.137164,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     }
+    ]
+   },
+   {
+    "name": "Denmark Hill",
+    "operator": "Vectare（第三方）",
+    "notes": "Streatham & Clapham High School Bus Services（Vectare，2026-27）线路页「Denmark Hill」；经纬度来自 Vectare 公开站点弹窗（/popup/<id>）内嵌坐标",
+    "source_url": "https://schs.vectare.co.uk/route_timetable/21603/",
+    "last_checked": "2026-12-08",
+    "stops": [
+     {
+      "order": 1,
+      "name": "Jebb Avenue / Brixton Prison (Stop BV)",
+      "am_time": "07:24",
+      "pm_time": "16:26",
+      "lat": 51.451965,
+      "lng": -0.121395,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 2,
+      "name": "Champion Hill (corner of Anderton Close) / Champion Hill (Stop KPe)",
+      "am_time": "07:40",
+      "pm_time": "16:40",
+      "lat": 51.463734,
+      "lng": -0.086544,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 3,
+      "name": "Denmark Hill Station (Stop J) / Denmark Hill Station (Stop J)",
+      "am_time": "07:45",
+      "pm_time": "16:45",
+      "lat": 51.467597,
+      "lng": -0.090235,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 4,
+      "name": "Champion Hill (Stop K) / Champion Hill (Stop KP",
+      "am_time": "07:47",
+      "pm_time": "16:43",
+      "lat": 51.464985,
+      "lng": -0.090129,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 5,
+      "name": "Hollingbourne Road (Stop V) /Hollingbourne Road (Stop S)",
+      "am_time": "07:48",
+      "pm_time": "16:35",
+      "lat": 51.456011,
+      "lng": -0.097787,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 6,
+      "name": "Herne Hill Station (Stop C) /Herne Hill Station (Stop B)",
+      "am_time": "07:50",
+      "pm_time": "16:33",
+      "lat": 51.453309,
+      "lng": -0.100993,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 7,
+      "name": "St Martins Estate (Stop W) / St Martins Estate (Stop W)",
+      "am_time": "07:55",
+      "pm_time": "16:18",
+      "lat": 51.444655,
+      "lng": -0.112347,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 8,
+      "name": "Atwater Road (Stop X) - Atwater Road (Stop X)",
+      "am_time": "07:57",
+      "pm_time": "16:20",
+      "lat": 51.444489,
+      "lng": -0.114952,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 9,
+      "name": "SCHS Prep School / SCHS Prep School",
+      "am_time": "08:00",
+      "pm_time": "16:15",
+      "lat": 51.441249,
+      "lng": -0.121862,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 10,
+      "name": "Streatham & Clapham High School",
+      "am_time": "08:06",
+      "pm_time": "16:10",
+      "lat": 51.435267,
+      "lng": -0.137164,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     }
+    ]
+   },
+   {
+    "name": "East Dulwich",
+    "operator": "Vectare（第三方）",
+    "notes": "Streatham & Clapham High School Bus Services（Vectare，2026-27）线路页「East Dulwich」；经纬度来自 Vectare 公开站点弹窗（/popup/<id>）内嵌坐标",
+    "source_url": "https://schs.vectare.co.uk/route_timetable/21604/",
+    "last_checked": "2026-12-08",
+    "stops": [
+     {
+      "order": 1,
+      "name": "Langton Rise (corner of Underhill Road) / Melford Road (corner of Underhill Road)",
+      "am_time": "07:30",
+      "pm_time": "16:48",
+      "lat": 51.447769,
+      "lng": -0.063573,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 2,
+      "name": "Friern Road",
+      "am_time": "07:36",
+      "pm_time": "16:41",
+      "lat": 51.449564,
+      "lng": -0.070564,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 3,
+      "name": "Townley Road Clinic (corner of Lordship Lane) / Townley Road Clinic (corner of Lordship Lane)",
+      "am_time": "07:40",
+      "pm_time": "16:35",
+      "lat": 51.453508,
+      "lng": -0.077732,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 4,
+      "name": "Village Way (corner of) Half Moon Lane",
+      "am_time": "07:46",
+      "pm_time": "16:35",
+      "lat": 51.453422,
+      "lng": -0.091748,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 5,
+      "name": "Croxted Road (Stop WF) / Thurlow Park Road (Stop WT) / Croxted Road/Thurlow Park Road (Stop WS)",
+      "am_time": "07:53",
+      "pm_time": "16:32",
+      "lat": 51.441584,
+      "lng": -0.09306,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 6,
+      "name": "The Alleyn's Head / Acacia Grove (corner of Majestic Wines)",
+      "am_time": "07:58",
+      "pm_time": "16:20",
+      "lat": 51.436876,
+      "lng": -0.088871,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 7,
+      "name": "Chestnut Road (opposite Ardlui Road) AM ONLY",
+      "am_time": "08:03",
+      "pm_time": "16:15",
+      "lat": 51.435002,
+      "lng": -0.098576,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 8,
+      "name": "Streatham & Clapham High School",
+      "am_time": "08:10",
+      "pm_time": "16:10",
+      "lat": 51.435561,
+      "lng": -0.137735,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     }
+    ]
+   },
+   {
+    "name": "Senior School to Prep School Shuttle AM",
+    "operator": "Vectare（第三方）",
+    "notes": "Streatham & Clapham High School Bus Services（Vectare，2026-27）线路页「Senior School to Prep School Shuttle AM」；经纬度来自 Vectare 公开站点弹窗（/popup/<id>）内嵌坐标",
+    "source_url": "https://schs.vectare.co.uk/route_timetable/21605/",
+    "last_checked": "2026-12-08",
+    "stops": [
+     {
+      "order": 1,
+      "name": "SCHS Senior School",
+      "am_time": "08:00",
+      "pm_time": null,
+      "lat": 51.435267,
+      "lng": -0.137164,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 2,
+      "name": "SCHS Prep School",
+      "am_time": "08:10",
+      "pm_time": null,
+      "lat": 51.441255,
+      "lng": -0.12192,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     }
+    ]
+   },
+   {
+    "name": "Prep School to Senior School Shuttle PM",
+    "operator": "Vectare（第三方）",
+    "notes": "Streatham & Clapham High School Bus Services（Vectare，2026-27）线路页「Prep School to Senior School Shuttle PM」；经纬度来自 Vectare 公开站点弹窗（/popup/<id>）内嵌坐标",
+    "source_url": "https://schs.vectare.co.uk/route_timetable/21606/",
+    "last_checked": "2026-12-08",
+    "stops": [
+     {
+      "order": 1,
+      "name": "SCHS Prep School",
+      "am_time": null,
+      "pm_time": "16:00",
+      "lat": 51.441255,
+      "lng": -0.12192,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 2,
+      "name": "SCHS Senior School",
+      "am_time": null,
+      "pm_time": "16:10",
+      "lat": 51.435267,
+      "lng": -0.137164,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     }
+    ]
    }
   ]
  },
@@ -17372,46 +18246,401 @@
   "name": "Broomwood Pre-Prep & Broomwood Prep-Girls",
   "postcode": "SW12 8NR",
   "website": "www.broomwood.com",
-  "status": "no_detail",
-  "status_label": "无站点明细",
-  "note": "官网只列 6 条线路名称，站点在订票系统",
+  "status": "stops",
+  "status_label": "有站点明细",
+  "note": "Dukes Clapham South Bus Network（Vectare）2026-27：站点、时刻与坐标来自 Vectare 公开线路页/时刻表/站点弹窗；含仅 Broomwood 的 Sibling Loop 与 Late Club Bus",
   "routes": [
    {
     "name": "Fulham",
     "operator": "Vectare（第三方）",
-    "notes": "官网只列 6 条线路名称，站点在订票系统",
-    "source_url": "https://www.broomwood.com/school-life/buses/",
-    "last_checked": "2026-12-07",
-    "stops": []
+    "notes": "Dukes Clapham South Bus Network（Vectare，2026-27） 线路页「Fulham」；Vectare 此线路站点列表不含 Eaton House the Manor（只到 London Park School Clapham 与 Broomwood 各校区）；Eaton House the Manor 的 Fulham 方向为另设的 Fulham Express (EHTM only)；下午有多班：以首站「Munster Road, Colehill Lane」为例 16:30（周一至周五）、18:00（周一至周四）；stops 的 pm_time 取其中周一至周五运行的一班（16:30），其余各站其它班次见 Vectare 时刻表；经纬度来自 Vectare 公开站点弹窗（/popup/<id>）内嵌坐标",
+    "source_url": "https://dukesclaphamsouth.vectare.co.uk/route_timetable/20401/",
+    "last_checked": "2026-12-08",
+    "stops": [
+     {
+      "order": 1,
+      "name": "Munster Road, Colehill Lane",
+      "am_time": "07:40",
+      "pm_time": "16:30",
+      "lat": 51.47621,
+      "lng": -0.209138,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 2,
+      "name": "Hurlingham Gardens - Between Napier & Ranelagh Avenue",
+      "am_time": "07:44",
+      "pm_time": "16:24",
+      "lat": 51.469855,
+      "lng": -0.205821,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 3,
+      "name": "New Kings Road, Irene Road (Bus Stop GA/GM)",
+      "am_time": "07:48",
+      "pm_time": "16:18",
+      "lat": 51.473549,
+      "lng": -0.197053,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 4,
+      "name": "Petergate (Stop TN/TJ) - Battersea Reach",
+      "am_time": null,
+      "pm_time": "16:13",
+      "lat": 51.46326,
+      "lng": -0.184322,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 5,
+      "name": "Clapham Junction Station (Stop D/M)",
+      "am_time": "07:55",
+      "pm_time": "16:10",
+      "lat": 51.463447,
+      "lng": -0.168796,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 6,
+      "name": "London Park School Clapham",
+      "am_time": "08:20",
+      "pm_time": "16:00",
+      "lat": 51.452909,
+      "lng": -0.149911,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 7,
+      "name": "Broomwood Prep - Girls",
+      "am_time": "08:10",
+      "pm_time": "15:45",
+      "lat": 51.450129,
+      "lng": -0.158356,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 8,
+      "name": "Broomwood Pre-Prep",
+      "am_time": "08:13",
+      "pm_time": "15:41",
+      "lat": 51.451935,
+      "lng": -0.156799,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 9,
+      "name": "Broomwood Prep - Boys",
+      "am_time": "08:05",
+      "pm_time": "15:30",
+      "lat": 51.451729,
+      "lng": -0.165956,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     }
+    ]
    },
    {
     "name": "Streatham/Tooting",
     "operator": "Vectare（第三方）",
-    "notes": "官网只列 6 条线路名称，站点在订票系统",
-    "source_url": "https://www.broomwood.com/school-life/buses/",
-    "last_checked": "2026-12-07",
-    "stops": []
+    "notes": "Dukes Clapham South Bus Network（Vectare，2026-27） 线路页「Streatham / Tooting」；下午有多班：以首站「Tooting Bec Road, Garrads Road (Stop S)」为例 16:25（周五）、17:42（周五）、17:52（周一至周四）；stops 的 pm_time 取其中周一至周四运行的一班（17:52），其余各站其它班次见 Vectare 时刻表；与 2026-08 版 Transport Guide PDF 的差异：PDF 此站写作「Ritherdon Road, Cloudsdale」，Vectare 网站为「Dr Johnson Avenue / Elmbourne Road」；经纬度来自 Vectare 公开站点弹窗（/popup/<id>）内嵌坐标",
+    "source_url": "https://dukesclaphamsouth.vectare.co.uk/route_timetable/20404/",
+    "last_checked": "2026-12-08",
+    "stops": [
+     {
+      "order": 1,
+      "name": "Tooting Bec Road, Garrads Road (Stop S)",
+      "am_time": "07:28",
+      "pm_time": "17:52",
+      "lat": 51.43025,
+      "lng": -0.1365,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 2,
+      "name": "Hydethorpe Road - Opp Radbourne Road",
+      "am_time": "07:33",
+      "pm_time": "17:45",
+      "lat": 51.445891,
+      "lng": -0.137336,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 3,
+      "name": "Dr Johnson Avenue / Elmbourne Road",
+      "am_time": "07:42",
+      "pm_time": "17:35",
+      "lat": 51.435374,
+      "lng": -0.149117,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 4,
+      "name": "Broomwood Prep - Boys",
+      "am_time": "08:00",
+      "pm_time": "17:25",
+      "lat": 51.451729,
+      "lng": -0.165956,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 5,
+      "name": "Broomwood Prep - Girls",
+      "am_time": "08:03",
+      "pm_time": "17:23",
+      "lat": 51.450129,
+      "lng": -0.158356,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 6,
+      "name": "Broomwood Pre-Prep",
+      "am_time": "08:05",
+      "pm_time": "17:22",
+      "lat": 51.451935,
+      "lng": -0.156799,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 7,
+      "name": "London Park School Clapham",
+      "am_time": "08:08",
+      "pm_time": "17:20",
+      "lat": 51.452909,
+      "lng": -0.149911,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 8,
+      "name": "Eaton House School - The Manor",
+      "am_time": "08:17",
+      "pm_time": "17:05",
+      "lat": 51.461279,
+      "lng": -0.151048,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     }
+    ]
    },
    {
     "name": "Wandsworth/Putney",
     "operator": "Vectare（第三方）",
-    "notes": "官网只列 6 条线路名称，站点在订票系统",
-    "source_url": "https://www.broomwood.com/school-life/buses/",
-    "last_checked": "2026-12-07",
-    "stops": []
+    "notes": "Dukes Clapham South Bus Network（Vectare，2026-27） 线路页「Wandsworth / Putney」；下午有多班：以首站「Chartfield Avenue」为例 16:30（周五）、18:05（周五）、18:05（周一至周四）；stops 的 pm_time 取其中周一至周四运行的一班（18:05），其余各站其它班次见 Vectare 时刻表；PDF 写作「Petersgate」，网站为「Petergate」；经纬度来自 Vectare 公开站点弹窗（/popup/<id>）内嵌坐标",
+    "source_url": "https://dukesclaphamsouth.vectare.co.uk/route_timetable/20406/",
+    "last_checked": "2026-12-08",
+    "stops": [
+     {
+      "order": 1,
+      "name": "Chartfield Avenue",
+      "am_time": "07:30",
+      "pm_time": "18:05",
+      "lat": 51.457187,
+      "lng": -0.219448,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 2,
+      "name": "Wandsworth Town Station",
+      "am_time": "07:50",
+      "pm_time": "17:45",
+      "lat": 51.460829,
+      "lng": -0.187722,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 3,
+      "name": "Petergate (Stop TN/TJ) - Battersea Reach",
+      "am_time": "07:55",
+      "pm_time": "17:37",
+      "lat": 51.46326,
+      "lng": -0.184322,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 4,
+      "name": "Broomwood Prep - Boys",
+      "am_time": "08:10",
+      "pm_time": "17:30",
+      "lat": 51.451729,
+      "lng": -0.165956,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 5,
+      "name": "Broomwood Prep - Girls",
+      "am_time": "08:13",
+      "pm_time": "17:28",
+      "lat": 51.450129,
+      "lng": -0.158356,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 6,
+      "name": "Broomwood Pre-Prep",
+      "am_time": "08:15",
+      "pm_time": "17:25",
+      "lat": 51.451935,
+      "lng": -0.156799,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 7,
+      "name": "London Park School Clapham",
+      "am_time": "08:20",
+      "pm_time": "17:20",
+      "lat": 51.452909,
+      "lng": -0.149911,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 8,
+      "name": "Eaton House School - The Manor",
+      "am_time": "08:27",
+      "pm_time": "17:05",
+      "lat": 51.461279,
+      "lng": -0.151048,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     }
+    ]
    },
    {
     "name": "Wimbledon/Earlsfield",
     "operator": "Vectare（第三方）",
-    "notes": "官网只列 6 条线路名称，站点在订票系统",
-    "source_url": "https://www.broomwood.com/school-life/buses/",
-    "last_checked": "2026-12-07",
-    "stops": []
+    "notes": "Dukes Clapham South Bus Network（Vectare，2026-27） 线路页「Wimbledon Earlsfield」；下午有多班：以首站「Somerset Road, Church Road」为例 16:30（周五）、17:50（周一至周四）、18:05（周五）；stops 的 pm_time 取其中周一至周四运行的一班（17:50），其余各站其它班次见 Vectare 时刻表；与 2026-08 版 Transport Guide PDF 的差异：PDF 时刻表无 Southfields Academy (Stop J/P) 一站；PDF Princes Way 下午周一至周四为 17:48，网站为 17:45；经纬度来自 Vectare 公开站点弹窗（/popup/<id>）内嵌坐标",
+    "source_url": "https://dukesclaphamsouth.vectare.co.uk/route_timetable/20407/",
+    "last_checked": "2026-12-08",
+    "stops": [
+     {
+      "order": 1,
+      "name": "Somerset Road, Church Road",
+      "am_time": "07:15",
+      "pm_time": "17:50",
+      "lat": 51.430895,
+      "lng": -0.21278,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 2,
+      "name": "Wimbledon Park Road, Bathgate Road Stop",
+      "am_time": "07:17",
+      "pm_time": "17:48",
+      "lat": 51.438391,
+      "lng": -0.212535,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 3,
+      "name": "Princes Way",
+      "am_time": "07:21",
+      "pm_time": "17:45",
+      "lat": 51.448868,
+      "lng": -0.220087,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 4,
+      "name": "West Hill / Wimbledon Park Road - Triangular Green",
+      "am_time": "07:25",
+      "pm_time": "17:40",
+      "lat": 51.452576,
+      "lng": -0.200982,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 5,
+      "name": "Southfields Academy (Stop J/P)",
+      "am_time": "07:28",
+      "pm_time": "17:37",
+      "lat": 51.444361,
+      "lng": -0.198032,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 6,
+      "name": "Earlsfield Road Stop A",
+      "am_time": "07:30",
+      "pm_time": "17:35",
+      "lat": 51.443005,
+      "lng": -0.188467,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 7,
+      "name": "Swaffield Road - Outside Swaffield Primary",
+      "am_time": "07:35",
+      "pm_time": "17:30",
+      "lat": 51.450507,
+      "lng": -0.185441,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 8,
+      "name": "St Anns Hill",
+      "am_time": "07:39",
+      "pm_time": "17:28",
+      "lat": 51.454879,
+      "lng": -0.188571,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 9,
+      "name": "Melody Road - Outside flats next to Wandsworth Prep School",
+      "am_time": "07:40",
+      "pm_time": "17:25",
+      "lat": 51.45437,
+      "lng": -0.182412,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 10,
+      "name": "Broomwood Prep - Boys",
+      "am_time": "07:50",
+      "pm_time": "17:15",
+      "lat": 51.451729,
+      "lng": -0.165956,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 11,
+      "name": "Broomwood Prep - Girls",
+      "am_time": "07:53",
+      "pm_time": "17:23",
+      "lat": 51.450129,
+      "lng": -0.158356,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 12,
+      "name": "Broomwood Pre-Prep",
+      "am_time": "07:55",
+      "pm_time": "17:22",
+      "lat": 51.451935,
+      "lng": -0.156799,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 13,
+      "name": "London Park School Clapham",
+      "am_time": "08:00",
+      "pm_time": "17:20",
+      "lat": 51.452909,
+      "lng": -0.149911,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 14,
+      "name": "Eaton House School - The Manor",
+      "am_time": "08:10",
+      "pm_time": "17:05",
+      "lat": 51.461279,
+      "lng": -0.151048,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     }
+    ]
    },
    {
     "name": "Belgravia",
     "operator": "Vectare（第三方）",
-    "notes": "官网只列 6 条线路名称，站点在订票系统",
+    "notes": "官网只列 6 条线路名称，站点在订票系统；2026-12-08 核对 Vectare：Dukes Clapham South 网络中的「Belgravia / Eaton Gate Express」标注 EHTM only（仅 Eaton House the Manor），Broomwood 不在该线；Broomwood 官网所列 Belgravia 线路是否另有安排未确认，无站点",
     "source_url": "https://www.broomwood.com/school-life/buses/",
     "last_checked": "2026-12-07",
     "stops": []
@@ -17419,10 +18648,200 @@
    {
     "name": "Pimlico/Battersea",
     "operator": "Vectare（第三方）",
-    "notes": "官网只列 6 条线路名称，站点在订票系统",
-    "source_url": "https://www.broomwood.com/school-life/buses/",
-    "last_checked": "2026-12-07",
-    "stops": []
+    "notes": "Dukes Clapham South Bus Network（Vectare，2026-27） 线路页「Pimlico / Battersea」；下午有多班：以首站「Pimlico Station (Stop H/J)」为例 16:35（周五）、17:50（周五）、17:55（周一至周四）；stops 的 pm_time 取其中周一至周四运行的一班（17:55），其余各站其它班次见 Vectare 时刻表；与 2026-08 版 Transport Guide PDF 的差异：PDF 时刻表无 Riverlight Quay 一站；PDF 把「Tipthorpe Road (Stop B/C)」写作「Clapham Junction Station / The Falcon (Stop T/P)」。此处按 Vectare 网站当前线路页与时刻表；经纬度来自 Vectare 公开站点弹窗（/popup/<id>）内嵌坐标",
+    "source_url": "https://dukesclaphamsouth.vectare.co.uk/route_timetable/20403/",
+    "last_checked": "2026-12-08",
+    "stops": [
+     {
+      "order": 1,
+      "name": "Pimlico Station (Stop H/J)",
+      "am_time": "07:10",
+      "pm_time": "17:55",
+      "lat": 51.489022,
+      "lng": -0.1333,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 2,
+      "name": "United States Embassy (Stop D/C)",
+      "am_time": "07:18",
+      "pm_time": "17:52",
+      "lat": 51.483089,
+      "lng": -0.133349,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 3,
+      "name": "Riverlight Quay",
+      "am_time": "07:19",
+      "pm_time": "17:51",
+      "lat": 51.48186,
+      "lng": -0.13676,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 4,
+      "name": "Battersea Power Station Stop A/F",
+      "am_time": "07:20",
+      "pm_time": "17:40",
+      "lat": 51.479754,
+      "lng": -0.141186,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 5,
+      "name": "Prince Of Wales Drive (Stop LV)",
+      "am_time": "07:35",
+      "pm_time": "17:31",
+      "lat": 51.474378,
+      "lng": -0.166372,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 6,
+      "name": "Tipthorpe Road (Stop B/C)",
+      "am_time": "07:45",
+      "pm_time": "17:35",
+      "lat": 51.465516,
+      "lng": -0.155855,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 7,
+      "name": "Eaton House School - The Manor",
+      "am_time": "07:50",
+      "pm_time": "17:30",
+      "lat": 51.461279,
+      "lng": -0.151048,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 8,
+      "name": "London Park School Clapham",
+      "am_time": "07:53",
+      "pm_time": "17:27",
+      "lat": 51.452909,
+      "lng": -0.149911,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 9,
+      "name": "Broomwood Pre-Prep",
+      "am_time": "07:55",
+      "pm_time": "17:25",
+      "lat": 51.451935,
+      "lng": -0.156799,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 10,
+      "name": "Broomwood Prep - Girls",
+      "am_time": "08:00",
+      "pm_time": "17:22",
+      "lat": 51.450129,
+      "lng": -0.158356,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 11,
+      "name": "Broomwood Prep - Boys",
+      "am_time": "08:10",
+      "pm_time": "17:20",
+      "lat": 51.451729,
+      "lng": -0.165956,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     }
+    ]
+   },
+   {
+    "name": "Sibling Loop (Starting at Broomwood Pre-Prep Vicarage)",
+    "operator": "Vectare（第三方）",
+    "notes": "Dukes Clapham South Bus Network（Vectare，2026-27） 线路页「Sibling Loop (Starting at Broomwood Pre-Prep Vicarage)」；仅 Broomwood 学校；仅上午（周一至周五），在 Broomwood 各校区之间循环；经纬度来自 Vectare 公开站点弹窗（/popup/<id>）内嵌坐标",
+    "source_url": "https://dukesclaphamsouth.vectare.co.uk/route_timetable/20399/",
+    "last_checked": "2026-12-08",
+    "stops": [
+     {
+      "order": 1,
+      "name": "Broomwood Pre-Prep (Vicarage)",
+      "am_time": "07:55",
+      "pm_time": null,
+      "lat": 51.451935,
+      "lng": -0.156799,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 2,
+      "name": "Broomwood Prep - Boys",
+      "am_time": "08:05",
+      "pm_time": null,
+      "lat": 51.451729,
+      "lng": -0.165956,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 3,
+      "name": "Broomwood Prep - Girls",
+      "am_time": "08:15",
+      "pm_time": null,
+      "lat": 51.450129,
+      "lng": -0.158356,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 4,
+      "name": "Broomwood Pre-Prep (Vicarage)",
+      "am_time": "08:25",
+      "pm_time": null,
+      "lat": 51.451935,
+      "lng": -0.156799,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     }
+    ]
+   },
+   {
+    "name": "Wandsworth - Late Club Bus (Broomwood Schools Only)",
+    "operator": "Vectare（第三方）",
+    "notes": "Dukes Clapham South Bus Network（Vectare，2026-27） 线路页「Wandsworth - Late Club Bus (Broomwood Schools Only)」；仅 Broomwood 学校；仅下午，周二至周四；route 页站点顺序为由学校开往 Wandsworth Bridge Road；下午（周二至周四）；经纬度来自 Vectare 公开站点弹窗（/popup/<id>）内嵌坐标",
+    "source_url": "https://dukesclaphamsouth.vectare.co.uk/route_timetable/20405/",
+    "last_checked": "2026-12-08",
+    "stops": [
+     {
+      "order": 1,
+      "name": "Broomwood Prep - Girls",
+      "am_time": null,
+      "pm_time": "18:20",
+      "lat": 51.450129,
+      "lng": -0.158356,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 2,
+      "name": "Broomwood Prep - Boys",
+      "am_time": null,
+      "pm_time": "18:25",
+      "lat": 51.451729,
+      "lng": -0.165956,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 3,
+      "name": "Melody Road - Outside flats next to Wandsworth Prep School",
+      "am_time": null,
+      "pm_time": "18:35",
+      "lat": 51.454624,
+      "lng": -0.182583,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 4,
+      "name": "Wandsworth Bridge Road",
+      "am_time": null,
+      "pm_time": "18:45",
+      "lat": 51.47245,
+      "lng": -0.19168,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     }
+    ]
    }
   ]
  },
@@ -17439,17 +18858,180 @@
   "name": "Finton House School",
   "postcode": "SW17 7HL",
   "website": "www.fintonhouse.org.uk",
-  "status": "no_detail",
-  "status_label": "无站点明细",
-  "note": "线路与站点在 Vectare 订票网站（journey planner，未访问）",
+  "status": "stops",
+  "status_label": "有站点明细",
+  "note": "Finton House School Minibus Service（Vectare）2026-27：站点、时刻与坐标来自 Vectare 公开线路页/时刻表/站点弹窗",
   "routes": [
    {
-    "name": "（线路名称未公开）",
+    "name": "Southfields",
     "operator": "Vectare（第三方）",
-    "notes": "线路与站点在 Vectare 订票网站（journey planner，未访问）",
-    "source_url": "https://www.fintonhouse.org.uk/admissions/school-bus/",
-    "last_checked": "2026-12-07",
-    "stops": []
+    "notes": "Finton House School Minibus Service（Vectare，2026-27）线路页「Southfields」；下午有多班：以首站「Wimbledon Park (Revelstoke Road Car Park)」为例 17:05（周五）、17:35（周一至周四）；stops 的 pm_time 取其中周一至周四运行的一班，其余各站其它班次见 Vectare 时刻表；经纬度来自 Vectare 公开站点弹窗（/popup/<id>）内嵌坐标",
+    "source_url": "https://fintonhouse.vectare.co.uk/route_timetable/20321/",
+    "last_checked": "2026-12-08",
+    "stops": [
+     {
+      "order": 1,
+      "name": "Wimbledon Park (Revelstoke Road Car Park)",
+      "am_time": "07:55",
+      "pm_time": "17:35",
+      "lat": 51.438913,
+      "lng": -0.204462,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 2,
+      "name": "Penwith Road (Earlsfield Road, Stop A AM/ Stop B PM)",
+      "am_time": "08:00",
+      "pm_time": "17:32",
+      "lat": 51.442962,
+      "lng": -0.188528,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 3,
+      "name": "Swaffield Road (164 Garratt Lane AM/249 Garratt Lane PM)",
+      "am_time": "08:05",
+      "pm_time": "17:29",
+      "lat": 51.449176,
+      "lng": -0.189747,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 4,
+      "name": "Farine",
+      "am_time": "08:10",
+      "pm_time": "17:27",
+      "lat": 51.453302,
+      "lng": -0.184883,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 5,
+      "name": "County Arms (Trinity Road, Stop D AM & PM)",
+      "am_time": "08:12",
+      "pm_time": "17:18",
+      "lat": 51.449954,
+      "lng": -0.173769,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 6,
+      "name": "Burntwood Lane (Trinity Road, Stop D/ Stop C PM)",
+      "am_time": "08:15",
+      "pm_time": "17:15",
+      "lat": 51.44331,
+      "lng": -0.167487,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 7,
+      "name": "Finton House",
+      "am_time": "08:15",
+      "pm_time": "17:05",
+      "lat": 51.441041,
+      "lng": -0.16587,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     }
+    ]
+   },
+   {
+    "name": "Wandsworth Town Shuttle",
+    "operator": "Vectare（第三方）",
+    "notes": "Finton House School Minibus Service（Vectare，2026-27）线路页「Wandsworth Town Shuttle」；下午有多班：以首站「The East Hill, Alma Rd」为例 16:45（周五）、17:15（周一至周四）；stops 的 pm_time 取其中周一至周四运行的一班，其余各站其它班次见 Vectare 时刻表；经纬度来自 Vectare 公开站点弹窗（/popup/<id>）内嵌坐标",
+    "source_url": "https://fintonhouse.vectare.co.uk/route_timetable/20322/",
+    "last_checked": "2026-12-08",
+    "stops": [
+     {
+      "order": 1,
+      "name": "The East Hill, Alma Rd",
+      "am_time": "08:00",
+      "pm_time": "17:15",
+      "lat": 51.458676,
+      "lng": -0.185466,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 2,
+      "name": "Finton House",
+      "am_time": "08:15",
+      "pm_time": "17:05",
+      "lat": 51.441041,
+      "lng": -0.16587,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     }
+    ]
+   },
+   {
+    "name": "Tooting",
+    "operator": "Vectare（第三方）",
+    "notes": "Finton House School Minibus Service（Vectare，2026-27）线路页「Tooting」；下午有多班：以首站「Gracedale Road/ Moyser Road (Budgens, 99 Moyser Road)」为例 16:59（周五）、17:29（周一至周四）；stops 的 pm_time 取其中周一至周四运行的一班，其余各站其它班次见 Vectare 时刻表；经纬度来自 Vectare 公开站点弹窗（/popup/<id>）内嵌坐标",
+    "source_url": "https://fintonhouse.vectare.co.uk/route_timetable/20639/",
+    "last_checked": "2026-12-08",
+    "stops": [
+     {
+      "order": 1,
+      "name": "Gracedale Road/ Moyser Road (Budgens, 99 Moyser Road)",
+      "am_time": "07:51",
+      "pm_time": "17:29",
+      "lat": 51.425247,
+      "lng": -0.148504,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 2,
+      "name": "Church Lane/ Furzedown Road (Stop G1 AM & PM)",
+      "am_time": "07:55",
+      "pm_time": "17:25",
+      "lat": 51.427408,
+      "lng": -0.15305,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 3,
+      "name": "Broadwater Road (Upper Tooting Road, Stop J AM/Stop A PM)",
+      "am_time": "08:01",
+      "pm_time": "17:19",
+      "lat": 51.430274,
+      "lng": -0.165596,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 4,
+      "name": "Streatham Cemetery (Garratt Lane, Stop SA AM/ Stop SK PM)",
+      "am_time": "08:05",
+      "pm_time": "17:15",
+      "lat": 51.431881,
+      "lng": -0.177116,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 5,
+      "name": "Summerstown (Garratt Lane, Stop SB AM/Stop SH PM)",
+      "am_time": "08:07",
+      "pm_time": "17:13",
+      "lat": 51.433423,
+      "lng": -0.184455,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 6,
+      "name": "Burntwood School (Stop SU AM/Stop SX PM)",
+      "am_time": "08:10",
+      "pm_time": "17:10",
+      "lat": 51.438304,
+      "lng": -0.180425,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 7,
+      "name": "Finton House School",
+      "am_time": "08:15",
+      "pm_time": "17:05",
+      "lat": 51.441111,
+      "lng": -0.165576,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     }
+    ]
    }
   ]
  },
@@ -17604,14 +19186,14 @@
   "name": "Eaton House the Manor School",
   "postcode": "SW4 9RU",
   "website": "www.eatonhouseschools.com",
-  "status": "no_detail",
-  "status_label": "无站点明细",
-  "note": "6 条路线名称，无站点明细",
+  "status": "stops",
+  "status_label": "有站点明细",
+  "note": "Dukes Clapham South Bus Network（Vectare）2026-27：站点、时刻与坐标来自 Vectare 公开线路页/时刻表/站点弹窗；学校官网 School Buses 页链接到该网络",
   "routes": [
    {
     "name": "Fulham/Parson’s Green",
     "operator": "Vectare（第三方）",
-    "notes": "只列路线名称；站点在 Vectare 订票系统的 journey planner（输入邮编查最近站点），未访问",
+    "notes": "只列路线名称；站点在 Vectare 订票系统的 journey planner（输入邮编查最近站点），未访问；2026-12-08 核对 Vectare：普通「Fulham」线（route 20401）站点列表不含 Eaton House the Manor（只到 London Park School Clapham 与 Broomwood 各校区）；Eaton House the Manor 的 Fulham 方向为另设的「Fulham Express (EHTM only)」，见新增线路",
     "source_url": "https://www.eatonhouseschools.com/clapham/school-life/school-buses/",
     "last_checked": "2026-12-07",
     "stops": []
@@ -17619,42 +19201,461 @@
    {
     "name": "Streatham/Tooting",
     "operator": "Vectare（第三方）",
-    "notes": "只列路线名称；站点在 Vectare 订票系统的 journey planner（输入邮编查最近站点），未访问",
-    "source_url": "https://www.eatonhouseschools.com/clapham/school-life/school-buses/",
-    "last_checked": "2026-12-07",
-    "stops": []
+    "notes": "Dukes Clapham South Bus Network（Vectare，2026-27） 线路页「Streatham / Tooting」；下午有多班：以首站「Tooting Bec Road, Garrads Road (Stop S)」为例 16:25（周五）、17:42（周五）、17:52（周一至周四）；stops 的 pm_time 取其中周一至周四运行的一班（17:52），其余各站其它班次见 Vectare 时刻表；与 2026-08 版 Transport Guide PDF 的差异：PDF 此站写作「Ritherdon Road, Cloudsdale」，Vectare 网站为「Dr Johnson Avenue / Elmbourne Road」；经纬度来自 Vectare 公开站点弹窗（/popup/<id>）内嵌坐标",
+    "source_url": "https://dukesclaphamsouth.vectare.co.uk/route_timetable/20404/",
+    "last_checked": "2026-12-08",
+    "stops": [
+     {
+      "order": 1,
+      "name": "Tooting Bec Road, Garrads Road (Stop S)",
+      "am_time": "07:28",
+      "pm_time": "17:52",
+      "lat": 51.43025,
+      "lng": -0.1365,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 2,
+      "name": "Hydethorpe Road - Opp Radbourne Road",
+      "am_time": "07:33",
+      "pm_time": "17:45",
+      "lat": 51.445891,
+      "lng": -0.137336,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 3,
+      "name": "Dr Johnson Avenue / Elmbourne Road",
+      "am_time": "07:42",
+      "pm_time": "17:35",
+      "lat": 51.435374,
+      "lng": -0.149117,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 4,
+      "name": "Broomwood Prep - Boys",
+      "am_time": "08:00",
+      "pm_time": "17:25",
+      "lat": 51.451729,
+      "lng": -0.165956,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 5,
+      "name": "Broomwood Prep - Girls",
+      "am_time": "08:03",
+      "pm_time": "17:23",
+      "lat": 51.450129,
+      "lng": -0.158356,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 6,
+      "name": "Broomwood Pre-Prep",
+      "am_time": "08:05",
+      "pm_time": "17:22",
+      "lat": 51.451935,
+      "lng": -0.156799,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 7,
+      "name": "London Park School Clapham",
+      "am_time": "08:08",
+      "pm_time": "17:20",
+      "lat": 51.452909,
+      "lng": -0.149911,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 8,
+      "name": "Eaton House School - The Manor",
+      "am_time": "08:17",
+      "pm_time": "17:05",
+      "lat": 51.461279,
+      "lng": -0.151048,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     }
+    ]
    },
    {
     "name": "Wandsworth/Putney",
     "operator": "Vectare（第三方）",
-    "notes": "只列路线名称；站点在 Vectare 订票系统的 journey planner（输入邮编查最近站点），未访问",
-    "source_url": "https://www.eatonhouseschools.com/clapham/school-life/school-buses/",
-    "last_checked": "2026-12-07",
-    "stops": []
+    "notes": "Dukes Clapham South Bus Network（Vectare，2026-27） 线路页「Wandsworth / Putney」；下午有多班：以首站「Chartfield Avenue」为例 16:30（周五）、18:05（周五）、18:05（周一至周四）；stops 的 pm_time 取其中周一至周四运行的一班（18:05），其余各站其它班次见 Vectare 时刻表；PDF 写作「Petersgate」，网站为「Petergate」；经纬度来自 Vectare 公开站点弹窗（/popup/<id>）内嵌坐标",
+    "source_url": "https://dukesclaphamsouth.vectare.co.uk/route_timetable/20406/",
+    "last_checked": "2026-12-08",
+    "stops": [
+     {
+      "order": 1,
+      "name": "Chartfield Avenue",
+      "am_time": "07:30",
+      "pm_time": "18:05",
+      "lat": 51.457187,
+      "lng": -0.219448,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 2,
+      "name": "Wandsworth Town Station",
+      "am_time": "07:50",
+      "pm_time": "17:45",
+      "lat": 51.460829,
+      "lng": -0.187722,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 3,
+      "name": "Petergate (Stop TN/TJ) - Battersea Reach",
+      "am_time": "07:55",
+      "pm_time": "17:37",
+      "lat": 51.46326,
+      "lng": -0.184322,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 4,
+      "name": "Broomwood Prep - Boys",
+      "am_time": "08:10",
+      "pm_time": "17:30",
+      "lat": 51.451729,
+      "lng": -0.165956,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 5,
+      "name": "Broomwood Prep - Girls",
+      "am_time": "08:13",
+      "pm_time": "17:28",
+      "lat": 51.450129,
+      "lng": -0.158356,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 6,
+      "name": "Broomwood Pre-Prep",
+      "am_time": "08:15",
+      "pm_time": "17:25",
+      "lat": 51.451935,
+      "lng": -0.156799,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 7,
+      "name": "London Park School Clapham",
+      "am_time": "08:20",
+      "pm_time": "17:20",
+      "lat": 51.452909,
+      "lng": -0.149911,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 8,
+      "name": "Eaton House School - The Manor",
+      "am_time": "08:27",
+      "pm_time": "17:05",
+      "lat": 51.461279,
+      "lng": -0.151048,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     }
+    ]
    },
    {
     "name": "Wimbledon/Earlsfield",
     "operator": "Vectare（第三方）",
-    "notes": "只列路线名称；站点在 Vectare 订票系统的 journey planner（输入邮编查最近站点），未访问",
-    "source_url": "https://www.eatonhouseschools.com/clapham/school-life/school-buses/",
-    "last_checked": "2026-12-07",
-    "stops": []
+    "notes": "Dukes Clapham South Bus Network（Vectare，2026-27） 线路页「Wimbledon Earlsfield」；下午有多班：以首站「Somerset Road, Church Road」为例 16:30（周五）、17:50（周一至周四）、18:05（周五）；stops 的 pm_time 取其中周一至周四运行的一班（17:50），其余各站其它班次见 Vectare 时刻表；与 2026-08 版 Transport Guide PDF 的差异：PDF 时刻表无 Southfields Academy (Stop J/P) 一站；PDF Princes Way 下午周一至周四为 17:48，网站为 17:45；经纬度来自 Vectare 公开站点弹窗（/popup/<id>）内嵌坐标",
+    "source_url": "https://dukesclaphamsouth.vectare.co.uk/route_timetable/20407/",
+    "last_checked": "2026-12-08",
+    "stops": [
+     {
+      "order": 1,
+      "name": "Somerset Road, Church Road",
+      "am_time": "07:15",
+      "pm_time": "17:50",
+      "lat": 51.430895,
+      "lng": -0.21278,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 2,
+      "name": "Wimbledon Park Road, Bathgate Road Stop",
+      "am_time": "07:17",
+      "pm_time": "17:48",
+      "lat": 51.438391,
+      "lng": -0.212535,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 3,
+      "name": "Princes Way",
+      "am_time": "07:21",
+      "pm_time": "17:45",
+      "lat": 51.448868,
+      "lng": -0.220087,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 4,
+      "name": "West Hill / Wimbledon Park Road - Triangular Green",
+      "am_time": "07:25",
+      "pm_time": "17:40",
+      "lat": 51.452576,
+      "lng": -0.200982,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 5,
+      "name": "Southfields Academy (Stop J/P)",
+      "am_time": "07:28",
+      "pm_time": "17:37",
+      "lat": 51.444361,
+      "lng": -0.198032,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 6,
+      "name": "Earlsfield Road Stop A",
+      "am_time": "07:30",
+      "pm_time": "17:35",
+      "lat": 51.443005,
+      "lng": -0.188467,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 7,
+      "name": "Swaffield Road - Outside Swaffield Primary",
+      "am_time": "07:35",
+      "pm_time": "17:30",
+      "lat": 51.450507,
+      "lng": -0.185441,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 8,
+      "name": "St Anns Hill",
+      "am_time": "07:39",
+      "pm_time": "17:28",
+      "lat": 51.454879,
+      "lng": -0.188571,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 9,
+      "name": "Melody Road - Outside flats next to Wandsworth Prep School",
+      "am_time": "07:40",
+      "pm_time": "17:25",
+      "lat": 51.45437,
+      "lng": -0.182412,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 10,
+      "name": "Broomwood Prep - Boys",
+      "am_time": "07:50",
+      "pm_time": "17:15",
+      "lat": 51.451729,
+      "lng": -0.165956,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 11,
+      "name": "Broomwood Prep - Girls",
+      "am_time": "07:53",
+      "pm_time": "17:23",
+      "lat": 51.450129,
+      "lng": -0.158356,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 12,
+      "name": "Broomwood Pre-Prep",
+      "am_time": "07:55",
+      "pm_time": "17:22",
+      "lat": 51.451935,
+      "lng": -0.156799,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 13,
+      "name": "London Park School Clapham",
+      "am_time": "08:00",
+      "pm_time": "17:20",
+      "lat": 51.452909,
+      "lng": -0.149911,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 14,
+      "name": "Eaton House School - The Manor",
+      "am_time": "08:10",
+      "pm_time": "17:05",
+      "lat": 51.461279,
+      "lng": -0.151048,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     }
+    ]
    },
    {
     "name": "Belgravia",
     "operator": "Vectare（第三方）",
-    "notes": "只列路线名称；站点在 Vectare 订票系统的 journey planner（输入邮编查最近站点），未访问",
-    "source_url": "https://www.eatonhouseschools.com/clapham/school-life/school-buses/",
-    "last_checked": "2026-12-07",
-    "stops": []
+    "notes": "Dukes Clapham South Bus Network（Vectare，2026-27） 线路页「Belgravia / Eaton Gate Express (EHTM only)」；Vectare 标注 EHTM only（仅 Eaton House the Manor）；下午有多班：以首站「Eaton Gate」为例 16:20（周一至周五）、17:20（周一至周五）；stops 的 pm_time 取其中周一至周五运行的一班（16:20），其余各站其它班次见 Vectare 时刻表；与 2026-08 版 Transport Guide PDF 的差异：PDF Eaton House The Manor 上午到校 08:20，网站为 08:25；经纬度来自 Vectare 公开站点弹窗（/popup/<id>）内嵌坐标",
+    "source_url": "https://dukesclaphamsouth.vectare.co.uk/route_timetable/20400/",
+    "last_checked": "2026-12-08",
+    "stops": [
+     {
+      "order": 1,
+      "name": "Eaton Gate",
+      "am_time": "08:00",
+      "pm_time": "16:20",
+      "lat": 51.494018,
+      "lng": -0.154815,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 2,
+      "name": "Eaton House The Manor",
+      "am_time": "08:25",
+      "pm_time": "16:00",
+      "lat": 51.461279,
+      "lng": -0.151048,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     }
+    ]
    },
    {
     "name": "Pimlico/Battersea",
     "operator": "Vectare（第三方）",
-    "notes": "只列路线名称；站点在 Vectare 订票系统的 journey planner（输入邮编查最近站点），未访问",
-    "source_url": "https://www.eatonhouseschools.com/clapham/school-life/school-buses/",
-    "last_checked": "2026-12-07",
-    "stops": []
+    "notes": "Dukes Clapham South Bus Network（Vectare，2026-27） 线路页「Pimlico / Battersea」；下午有多班：以首站「Pimlico Station (Stop H/J)」为例 16:35（周五）、17:50（周五）、17:55（周一至周四）；stops 的 pm_time 取其中周一至周四运行的一班（17:55），其余各站其它班次见 Vectare 时刻表；与 2026-08 版 Transport Guide PDF 的差异：PDF 时刻表无 Riverlight Quay 一站；PDF 把「Tipthorpe Road (Stop B/C)」写作「Clapham Junction Station / The Falcon (Stop T/P)」。此处按 Vectare 网站当前线路页与时刻表；经纬度来自 Vectare 公开站点弹窗（/popup/<id>）内嵌坐标",
+    "source_url": "https://dukesclaphamsouth.vectare.co.uk/route_timetable/20403/",
+    "last_checked": "2026-12-08",
+    "stops": [
+     {
+      "order": 1,
+      "name": "Pimlico Station (Stop H/J)",
+      "am_time": "07:10",
+      "pm_time": "17:55",
+      "lat": 51.489022,
+      "lng": -0.1333,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 2,
+      "name": "United States Embassy (Stop D/C)",
+      "am_time": "07:18",
+      "pm_time": "17:52",
+      "lat": 51.483089,
+      "lng": -0.133349,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 3,
+      "name": "Riverlight Quay",
+      "am_time": "07:19",
+      "pm_time": "17:51",
+      "lat": 51.48186,
+      "lng": -0.13676,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 4,
+      "name": "Battersea Power Station Stop A/F",
+      "am_time": "07:20",
+      "pm_time": "17:40",
+      "lat": 51.479754,
+      "lng": -0.141186,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 5,
+      "name": "Prince Of Wales Drive (Stop LV)",
+      "am_time": "07:35",
+      "pm_time": "17:31",
+      "lat": 51.474378,
+      "lng": -0.166372,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 6,
+      "name": "Tipthorpe Road (Stop B/C)",
+      "am_time": "07:45",
+      "pm_time": "17:35",
+      "lat": 51.465516,
+      "lng": -0.155855,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 7,
+      "name": "Eaton House School - The Manor",
+      "am_time": "07:50",
+      "pm_time": "17:30",
+      "lat": 51.461279,
+      "lng": -0.151048,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 8,
+      "name": "London Park School Clapham",
+      "am_time": "07:53",
+      "pm_time": "17:27",
+      "lat": 51.452909,
+      "lng": -0.149911,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 9,
+      "name": "Broomwood Pre-Prep",
+      "am_time": "07:55",
+      "pm_time": "17:25",
+      "lat": 51.451935,
+      "lng": -0.156799,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 10,
+      "name": "Broomwood Prep - Girls",
+      "am_time": "08:00",
+      "pm_time": "17:22",
+      "lat": 51.450129,
+      "lng": -0.158356,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 11,
+      "name": "Broomwood Prep - Boys",
+      "am_time": "08:10",
+      "pm_time": "17:20",
+      "lat": 51.451729,
+      "lng": -0.165956,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     }
+    ]
+   },
+   {
+    "name": "Fulham Express (EHTM only)",
+    "operator": "Vectare（第三方）",
+    "notes": "Dukes Clapham South Bus Network（Vectare，2026-27） 线路页「Fulham Express (EHTM only)」；Vectare 标注 EHTM only（仅 Eaton House the Manor）；下午有多班：以首站「New Kings Road, Irene Road (Bus Stop GA/GM)」为例 16:40（周一至周五）、17:50（周一至周五）；stops 的 pm_time 取其中周一至周五运行的一班（16:40），其余各站其它班次见 Vectare 时刻表；经纬度来自 Vectare 公开站点弹窗（/popup/<id>）内嵌坐标",
+    "source_url": "https://dukesclaphamsouth.vectare.co.uk/route_timetable/20402/",
+    "last_checked": "2026-12-08",
+    "stops": [
+     {
+      "order": 1,
+      "name": "New Kings Road, Irene Road (Bus Stop GA/GM)",
+      "am_time": "07:50",
+      "pm_time": "16:40",
+      "lat": 51.473549,
+      "lng": -0.197053,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 2,
+      "name": "Eaton House School - The Manor",
+      "am_time": "08:15",
+      "pm_time": "16:00",
+      "lat": 51.461279,
+      "lng": -0.151048,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     }
+    ]
    }
   ]
  },
@@ -17662,46 +19663,401 @@
   "name": "Broomwood Prep - Boys",
   "postcode": "SW11 6EL",
   "website": "www.broomwood.com",
-  "status": "no_detail",
-  "status_label": "无站点明细",
-  "note": "官网只列 6 条线路名称，站点在订票系统",
+  "status": "stops",
+  "status_label": "有站点明细",
+  "note": "Dukes Clapham South Bus Network（Vectare）2026-27：站点、时刻与坐标来自 Vectare 公开线路页/时刻表/站点弹窗；含仅 Broomwood 的 Sibling Loop 与 Late Club Bus",
   "routes": [
    {
     "name": "Fulham",
     "operator": "Vectare（第三方）",
-    "notes": "官网只列 6 条线路名称，站点在订票系统",
-    "source_url": "https://www.broomwood.com/school-life/buses/",
-    "last_checked": "2026-12-07",
-    "stops": []
+    "notes": "Dukes Clapham South Bus Network（Vectare，2026-27） 线路页「Fulham」；Vectare 此线路站点列表不含 Eaton House the Manor（只到 London Park School Clapham 与 Broomwood 各校区）；Eaton House the Manor 的 Fulham 方向为另设的 Fulham Express (EHTM only)；下午有多班：以首站「Munster Road, Colehill Lane」为例 16:30（周一至周五）、18:00（周一至周四）；stops 的 pm_time 取其中周一至周五运行的一班（16:30），其余各站其它班次见 Vectare 时刻表；经纬度来自 Vectare 公开站点弹窗（/popup/<id>）内嵌坐标",
+    "source_url": "https://dukesclaphamsouth.vectare.co.uk/route_timetable/20401/",
+    "last_checked": "2026-12-08",
+    "stops": [
+     {
+      "order": 1,
+      "name": "Munster Road, Colehill Lane",
+      "am_time": "07:40",
+      "pm_time": "16:30",
+      "lat": 51.47621,
+      "lng": -0.209138,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 2,
+      "name": "Hurlingham Gardens - Between Napier & Ranelagh Avenue",
+      "am_time": "07:44",
+      "pm_time": "16:24",
+      "lat": 51.469855,
+      "lng": -0.205821,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 3,
+      "name": "New Kings Road, Irene Road (Bus Stop GA/GM)",
+      "am_time": "07:48",
+      "pm_time": "16:18",
+      "lat": 51.473549,
+      "lng": -0.197053,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 4,
+      "name": "Petergate (Stop TN/TJ) - Battersea Reach",
+      "am_time": null,
+      "pm_time": "16:13",
+      "lat": 51.46326,
+      "lng": -0.184322,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 5,
+      "name": "Clapham Junction Station (Stop D/M)",
+      "am_time": "07:55",
+      "pm_time": "16:10",
+      "lat": 51.463447,
+      "lng": -0.168796,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 6,
+      "name": "London Park School Clapham",
+      "am_time": "08:20",
+      "pm_time": "16:00",
+      "lat": 51.452909,
+      "lng": -0.149911,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 7,
+      "name": "Broomwood Prep - Girls",
+      "am_time": "08:10",
+      "pm_time": "15:45",
+      "lat": 51.450129,
+      "lng": -0.158356,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 8,
+      "name": "Broomwood Pre-Prep",
+      "am_time": "08:13",
+      "pm_time": "15:41",
+      "lat": 51.451935,
+      "lng": -0.156799,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 9,
+      "name": "Broomwood Prep - Boys",
+      "am_time": "08:05",
+      "pm_time": "15:30",
+      "lat": 51.451729,
+      "lng": -0.165956,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     }
+    ]
    },
    {
     "name": "Streatham/Tooting",
     "operator": "Vectare（第三方）",
-    "notes": "官网只列 6 条线路名称，站点在订票系统",
-    "source_url": "https://www.broomwood.com/school-life/buses/",
-    "last_checked": "2026-12-07",
-    "stops": []
+    "notes": "Dukes Clapham South Bus Network（Vectare，2026-27） 线路页「Streatham / Tooting」；下午有多班：以首站「Tooting Bec Road, Garrads Road (Stop S)」为例 16:25（周五）、17:42（周五）、17:52（周一至周四）；stops 的 pm_time 取其中周一至周四运行的一班（17:52），其余各站其它班次见 Vectare 时刻表；与 2026-08 版 Transport Guide PDF 的差异：PDF 此站写作「Ritherdon Road, Cloudsdale」，Vectare 网站为「Dr Johnson Avenue / Elmbourne Road」；经纬度来自 Vectare 公开站点弹窗（/popup/<id>）内嵌坐标",
+    "source_url": "https://dukesclaphamsouth.vectare.co.uk/route_timetable/20404/",
+    "last_checked": "2026-12-08",
+    "stops": [
+     {
+      "order": 1,
+      "name": "Tooting Bec Road, Garrads Road (Stop S)",
+      "am_time": "07:28",
+      "pm_time": "17:52",
+      "lat": 51.43025,
+      "lng": -0.1365,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 2,
+      "name": "Hydethorpe Road - Opp Radbourne Road",
+      "am_time": "07:33",
+      "pm_time": "17:45",
+      "lat": 51.445891,
+      "lng": -0.137336,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 3,
+      "name": "Dr Johnson Avenue / Elmbourne Road",
+      "am_time": "07:42",
+      "pm_time": "17:35",
+      "lat": 51.435374,
+      "lng": -0.149117,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 4,
+      "name": "Broomwood Prep - Boys",
+      "am_time": "08:00",
+      "pm_time": "17:25",
+      "lat": 51.451729,
+      "lng": -0.165956,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 5,
+      "name": "Broomwood Prep - Girls",
+      "am_time": "08:03",
+      "pm_time": "17:23",
+      "lat": 51.450129,
+      "lng": -0.158356,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 6,
+      "name": "Broomwood Pre-Prep",
+      "am_time": "08:05",
+      "pm_time": "17:22",
+      "lat": 51.451935,
+      "lng": -0.156799,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 7,
+      "name": "London Park School Clapham",
+      "am_time": "08:08",
+      "pm_time": "17:20",
+      "lat": 51.452909,
+      "lng": -0.149911,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 8,
+      "name": "Eaton House School - The Manor",
+      "am_time": "08:17",
+      "pm_time": "17:05",
+      "lat": 51.461279,
+      "lng": -0.151048,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     }
+    ]
    },
    {
     "name": "Wandsworth/Putney",
     "operator": "Vectare（第三方）",
-    "notes": "官网只列 6 条线路名称，站点在订票系统",
-    "source_url": "https://www.broomwood.com/school-life/buses/",
-    "last_checked": "2026-12-07",
-    "stops": []
+    "notes": "Dukes Clapham South Bus Network（Vectare，2026-27） 线路页「Wandsworth / Putney」；下午有多班：以首站「Chartfield Avenue」为例 16:30（周五）、18:05（周五）、18:05（周一至周四）；stops 的 pm_time 取其中周一至周四运行的一班（18:05），其余各站其它班次见 Vectare 时刻表；PDF 写作「Petersgate」，网站为「Petergate」；经纬度来自 Vectare 公开站点弹窗（/popup/<id>）内嵌坐标",
+    "source_url": "https://dukesclaphamsouth.vectare.co.uk/route_timetable/20406/",
+    "last_checked": "2026-12-08",
+    "stops": [
+     {
+      "order": 1,
+      "name": "Chartfield Avenue",
+      "am_time": "07:30",
+      "pm_time": "18:05",
+      "lat": 51.457187,
+      "lng": -0.219448,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 2,
+      "name": "Wandsworth Town Station",
+      "am_time": "07:50",
+      "pm_time": "17:45",
+      "lat": 51.460829,
+      "lng": -0.187722,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 3,
+      "name": "Petergate (Stop TN/TJ) - Battersea Reach",
+      "am_time": "07:55",
+      "pm_time": "17:37",
+      "lat": 51.46326,
+      "lng": -0.184322,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 4,
+      "name": "Broomwood Prep - Boys",
+      "am_time": "08:10",
+      "pm_time": "17:30",
+      "lat": 51.451729,
+      "lng": -0.165956,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 5,
+      "name": "Broomwood Prep - Girls",
+      "am_time": "08:13",
+      "pm_time": "17:28",
+      "lat": 51.450129,
+      "lng": -0.158356,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 6,
+      "name": "Broomwood Pre-Prep",
+      "am_time": "08:15",
+      "pm_time": "17:25",
+      "lat": 51.451935,
+      "lng": -0.156799,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 7,
+      "name": "London Park School Clapham",
+      "am_time": "08:20",
+      "pm_time": "17:20",
+      "lat": 51.452909,
+      "lng": -0.149911,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 8,
+      "name": "Eaton House School - The Manor",
+      "am_time": "08:27",
+      "pm_time": "17:05",
+      "lat": 51.461279,
+      "lng": -0.151048,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     }
+    ]
    },
    {
     "name": "Wimbledon/Earlsfield",
     "operator": "Vectare（第三方）",
-    "notes": "官网只列 6 条线路名称，站点在订票系统",
-    "source_url": "https://www.broomwood.com/school-life/buses/",
-    "last_checked": "2026-12-07",
-    "stops": []
+    "notes": "Dukes Clapham South Bus Network（Vectare，2026-27） 线路页「Wimbledon Earlsfield」；下午有多班：以首站「Somerset Road, Church Road」为例 16:30（周五）、17:50（周一至周四）、18:05（周五）；stops 的 pm_time 取其中周一至周四运行的一班（17:50），其余各站其它班次见 Vectare 时刻表；与 2026-08 版 Transport Guide PDF 的差异：PDF 时刻表无 Southfields Academy (Stop J/P) 一站；PDF Princes Way 下午周一至周四为 17:48，网站为 17:45；经纬度来自 Vectare 公开站点弹窗（/popup/<id>）内嵌坐标",
+    "source_url": "https://dukesclaphamsouth.vectare.co.uk/route_timetable/20407/",
+    "last_checked": "2026-12-08",
+    "stops": [
+     {
+      "order": 1,
+      "name": "Somerset Road, Church Road",
+      "am_time": "07:15",
+      "pm_time": "17:50",
+      "lat": 51.430895,
+      "lng": -0.21278,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 2,
+      "name": "Wimbledon Park Road, Bathgate Road Stop",
+      "am_time": "07:17",
+      "pm_time": "17:48",
+      "lat": 51.438391,
+      "lng": -0.212535,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 3,
+      "name": "Princes Way",
+      "am_time": "07:21",
+      "pm_time": "17:45",
+      "lat": 51.448868,
+      "lng": -0.220087,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 4,
+      "name": "West Hill / Wimbledon Park Road - Triangular Green",
+      "am_time": "07:25",
+      "pm_time": "17:40",
+      "lat": 51.452576,
+      "lng": -0.200982,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 5,
+      "name": "Southfields Academy (Stop J/P)",
+      "am_time": "07:28",
+      "pm_time": "17:37",
+      "lat": 51.444361,
+      "lng": -0.198032,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 6,
+      "name": "Earlsfield Road Stop A",
+      "am_time": "07:30",
+      "pm_time": "17:35",
+      "lat": 51.443005,
+      "lng": -0.188467,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 7,
+      "name": "Swaffield Road - Outside Swaffield Primary",
+      "am_time": "07:35",
+      "pm_time": "17:30",
+      "lat": 51.450507,
+      "lng": -0.185441,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 8,
+      "name": "St Anns Hill",
+      "am_time": "07:39",
+      "pm_time": "17:28",
+      "lat": 51.454879,
+      "lng": -0.188571,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 9,
+      "name": "Melody Road - Outside flats next to Wandsworth Prep School",
+      "am_time": "07:40",
+      "pm_time": "17:25",
+      "lat": 51.45437,
+      "lng": -0.182412,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 10,
+      "name": "Broomwood Prep - Boys",
+      "am_time": "07:50",
+      "pm_time": "17:15",
+      "lat": 51.451729,
+      "lng": -0.165956,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 11,
+      "name": "Broomwood Prep - Girls",
+      "am_time": "07:53",
+      "pm_time": "17:23",
+      "lat": 51.450129,
+      "lng": -0.158356,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 12,
+      "name": "Broomwood Pre-Prep",
+      "am_time": "07:55",
+      "pm_time": "17:22",
+      "lat": 51.451935,
+      "lng": -0.156799,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 13,
+      "name": "London Park School Clapham",
+      "am_time": "08:00",
+      "pm_time": "17:20",
+      "lat": 51.452909,
+      "lng": -0.149911,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 14,
+      "name": "Eaton House School - The Manor",
+      "am_time": "08:10",
+      "pm_time": "17:05",
+      "lat": 51.461279,
+      "lng": -0.151048,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     }
+    ]
    },
    {
     "name": "Belgravia",
     "operator": "Vectare（第三方）",
-    "notes": "官网只列 6 条线路名称，站点在订票系统",
+    "notes": "官网只列 6 条线路名称，站点在订票系统；2026-12-08 核对 Vectare：Dukes Clapham South 网络中的「Belgravia / Eaton Gate Express」标注 EHTM only（仅 Eaton House the Manor），Broomwood 不在该线；Broomwood 官网所列 Belgravia 线路是否另有安排未确认，无站点",
     "source_url": "https://www.broomwood.com/school-life/buses/",
     "last_checked": "2026-12-07",
     "stops": []
@@ -17709,10 +20065,200 @@
    {
     "name": "Pimlico/Battersea",
     "operator": "Vectare（第三方）",
-    "notes": "官网只列 6 条线路名称，站点在订票系统",
-    "source_url": "https://www.broomwood.com/school-life/buses/",
-    "last_checked": "2026-12-07",
-    "stops": []
+    "notes": "Dukes Clapham South Bus Network（Vectare，2026-27） 线路页「Pimlico / Battersea」；下午有多班：以首站「Pimlico Station (Stop H/J)」为例 16:35（周五）、17:50（周五）、17:55（周一至周四）；stops 的 pm_time 取其中周一至周四运行的一班（17:55），其余各站其它班次见 Vectare 时刻表；与 2026-08 版 Transport Guide PDF 的差异：PDF 时刻表无 Riverlight Quay 一站；PDF 把「Tipthorpe Road (Stop B/C)」写作「Clapham Junction Station / The Falcon (Stop T/P)」。此处按 Vectare 网站当前线路页与时刻表；经纬度来自 Vectare 公开站点弹窗（/popup/<id>）内嵌坐标",
+    "source_url": "https://dukesclaphamsouth.vectare.co.uk/route_timetable/20403/",
+    "last_checked": "2026-12-08",
+    "stops": [
+     {
+      "order": 1,
+      "name": "Pimlico Station (Stop H/J)",
+      "am_time": "07:10",
+      "pm_time": "17:55",
+      "lat": 51.489022,
+      "lng": -0.1333,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 2,
+      "name": "United States Embassy (Stop D/C)",
+      "am_time": "07:18",
+      "pm_time": "17:52",
+      "lat": 51.483089,
+      "lng": -0.133349,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 3,
+      "name": "Riverlight Quay",
+      "am_time": "07:19",
+      "pm_time": "17:51",
+      "lat": 51.48186,
+      "lng": -0.13676,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 4,
+      "name": "Battersea Power Station Stop A/F",
+      "am_time": "07:20",
+      "pm_time": "17:40",
+      "lat": 51.479754,
+      "lng": -0.141186,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 5,
+      "name": "Prince Of Wales Drive (Stop LV)",
+      "am_time": "07:35",
+      "pm_time": "17:31",
+      "lat": 51.474378,
+      "lng": -0.166372,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 6,
+      "name": "Tipthorpe Road (Stop B/C)",
+      "am_time": "07:45",
+      "pm_time": "17:35",
+      "lat": 51.465516,
+      "lng": -0.155855,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 7,
+      "name": "Eaton House School - The Manor",
+      "am_time": "07:50",
+      "pm_time": "17:30",
+      "lat": 51.461279,
+      "lng": -0.151048,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 8,
+      "name": "London Park School Clapham",
+      "am_time": "07:53",
+      "pm_time": "17:27",
+      "lat": 51.452909,
+      "lng": -0.149911,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 9,
+      "name": "Broomwood Pre-Prep",
+      "am_time": "07:55",
+      "pm_time": "17:25",
+      "lat": 51.451935,
+      "lng": -0.156799,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 10,
+      "name": "Broomwood Prep - Girls",
+      "am_time": "08:00",
+      "pm_time": "17:22",
+      "lat": 51.450129,
+      "lng": -0.158356,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 11,
+      "name": "Broomwood Prep - Boys",
+      "am_time": "08:10",
+      "pm_time": "17:20",
+      "lat": 51.451729,
+      "lng": -0.165956,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     }
+    ]
+   },
+   {
+    "name": "Sibling Loop (Starting at Broomwood Pre-Prep Vicarage)",
+    "operator": "Vectare（第三方）",
+    "notes": "Dukes Clapham South Bus Network（Vectare，2026-27） 线路页「Sibling Loop (Starting at Broomwood Pre-Prep Vicarage)」；仅 Broomwood 学校；仅上午（周一至周五），在 Broomwood 各校区之间循环；经纬度来自 Vectare 公开站点弹窗（/popup/<id>）内嵌坐标",
+    "source_url": "https://dukesclaphamsouth.vectare.co.uk/route_timetable/20399/",
+    "last_checked": "2026-12-08",
+    "stops": [
+     {
+      "order": 1,
+      "name": "Broomwood Pre-Prep (Vicarage)",
+      "am_time": "07:55",
+      "pm_time": null,
+      "lat": 51.451935,
+      "lng": -0.156799,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 2,
+      "name": "Broomwood Prep - Boys",
+      "am_time": "08:05",
+      "pm_time": null,
+      "lat": 51.451729,
+      "lng": -0.165956,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 3,
+      "name": "Broomwood Prep - Girls",
+      "am_time": "08:15",
+      "pm_time": null,
+      "lat": 51.450129,
+      "lng": -0.158356,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 4,
+      "name": "Broomwood Pre-Prep (Vicarage)",
+      "am_time": "08:25",
+      "pm_time": null,
+      "lat": 51.451935,
+      "lng": -0.156799,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     }
+    ]
+   },
+   {
+    "name": "Wandsworth - Late Club Bus (Broomwood Schools Only)",
+    "operator": "Vectare（第三方）",
+    "notes": "Dukes Clapham South Bus Network（Vectare，2026-27） 线路页「Wandsworth - Late Club Bus (Broomwood Schools Only)」；仅 Broomwood 学校；仅下午，周二至周四；route 页站点顺序为由学校开往 Wandsworth Bridge Road；下午（周二至周四）；经纬度来自 Vectare 公开站点弹窗（/popup/<id>）内嵌坐标",
+    "source_url": "https://dukesclaphamsouth.vectare.co.uk/route_timetable/20405/",
+    "last_checked": "2026-12-08",
+    "stops": [
+     {
+      "order": 1,
+      "name": "Broomwood Prep - Girls",
+      "am_time": null,
+      "pm_time": "18:20",
+      "lat": 51.450129,
+      "lng": -0.158356,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 2,
+      "name": "Broomwood Prep - Boys",
+      "am_time": null,
+      "pm_time": "18:25",
+      "lat": 51.451729,
+      "lng": -0.165956,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 3,
+      "name": "Melody Road - Outside flats next to Wandsworth Prep School",
+      "am_time": null,
+      "pm_time": "18:35",
+      "lat": 51.454624,
+      "lng": -0.182583,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 4,
+      "name": "Wandsworth Bridge Road",
+      "am_time": null,
+      "pm_time": "18:45",
+      "lat": 51.47245,
+      "lng": -0.19168,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     }
+    ]
    }
   ]
  },
@@ -17747,17 +20293,342 @@
   "name": "Queen's College, London",
   "postcode": "W1G 8BT",
   "website": "www.qcl.org.uk",
-  "status": "no_detail",
-  "status_label": "无站点明细",
-  "note": "2026 年 9 月起新开，线路与站点在 Vectare 订票网站（未访问）",
+  "status": "stops",
+  "status_label": "有站点明细",
+  "note": "Queen's College London（Vectare）2026-27 及预备部 QCPS Minibus：站点、时刻与坐标来自 Vectare 公开线路页/时刻表/站点弹窗",
   "routes": [
    {
-    "name": "（线路名称未公开）",
+    "name": "Belsize Park",
     "operator": "Vectare（第三方）",
-    "notes": "2026 年 9 月起新开，线路与站点在 Vectare 订票网站（未访问）",
-    "source_url": "https://www.qcl.org.uk/about/location-transport",
-    "last_checked": "2026-12-07",
-    "stops": []
+    "notes": "Queen's College London（Vectare，2026-27）线路页「Belsize Park」；经纬度来自 Vectare 公开站点弹窗（/popup/<id>）内嵌坐标",
+    "source_url": "https://queenscollegelondon.vectare.co.uk/route_timetable/19458/",
+    "last_checked": "2026-12-08",
+    "stops": [
+     {
+      "order": 1,
+      "name": "Hoop Lane, Golders Green",
+      "am_time": "07:28",
+      "pm_time": "17:02",
+      "lat": 51.576681,
+      "lng": -0.196866,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 2,
+      "name": "Hampstead Station / Hampstead High St",
+      "am_time": "07:42",
+      "pm_time": "16:48",
+      "lat": 51.55592,
+      "lng": -0.17694,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 3,
+      "name": "Finchley Road & Frognal Station (Stop FF)",
+      "am_time": "07:52",
+      "pm_time": "16:38",
+      "lat": 51.550137,
+      "lng": -0.182367,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 4,
+      "name": "Swiss Cottage Station (Stop E) (AM) / (Stop L) (PM)",
+      "am_time": "07:55",
+      "pm_time": "16:35",
+      "lat": 51.542299,
+      "lng": -0.173481,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 5,
+      "name": "Queen's Grove (Stop U)",
+      "am_time": "07:58",
+      "pm_time": "16:32",
+      "lat": 51.536785,
+      "lng": -0.176136,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 6,
+      "name": "Alpha Close (Stop LA)",
+      "am_time": "08:05",
+      "pm_time": "16:25",
+      "lat": 51.52756,
+      "lng": -0.164669,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 7,
+      "name": "Queen's College London",
+      "am_time": "08:15",
+      "pm_time": "16:15",
+      "lat": 51.518538,
+      "lng": -0.146772,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     }
+    ]
+   },
+   {
+    "name": "Finsbury Park & Islington",
+    "operator": "Vectare（第三方）",
+    "notes": "Queen's College London（Vectare，2026-27）线路页「Finsbury Park & Islington」；经纬度来自 Vectare 公开站点弹窗（/popup/<id>）内嵌坐标",
+    "source_url": "https://queenscollegelondon.vectare.co.uk/route_timetable/19460/",
+    "last_checked": "2026-12-08",
+    "stops": [
+     {
+      "order": 1,
+      "name": "Alexandra Park Road (Stop CQ)",
+      "am_time": "07:05",
+      "pm_time": "17:25",
+      "lat": 51.596046,
+      "lng": -0.14519,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 2,
+      "name": "Fortis Green Road (Stop N)",
+      "am_time": "07:10",
+      "pm_time": "17:20",
+      "lat": 51.588962,
+      "lng": -0.145883,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 3,
+      "name": "Wolseley Road",
+      "am_time": "07:15",
+      "pm_time": "17:14",
+      "lat": 51.582474,
+      "lng": -0.127512,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 4,
+      "name": "Crouch End Broadway",
+      "am_time": "07:18",
+      "pm_time": "17:12",
+      "lat": 51.578621,
+      "lng": -0.123817,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 5,
+      "name": "Hornsey Road / Hanley Road",
+      "am_time": "07:27",
+      "pm_time": "17:03",
+      "lat": 51.56744,
+      "lng": -0.12232,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 6,
+      "name": "Manor Gardens (Stop P)",
+      "am_time": "07:33",
+      "pm_time": "16:57",
+      "lat": 51.559976,
+      "lng": -0.122464,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 7,
+      "name": "Isledon Road Stop W",
+      "am_time": "07:35",
+      "pm_time": "16:55",
+      "lat": 51.56233,
+      "lng": -0.107781,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 8,
+      "name": "Highbury Grove School / Aberdeen Park (Stop CZ)",
+      "am_time": "07:40",
+      "pm_time": "16:50",
+      "lat": 51.55079,
+      "lng": -0.09811,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 9,
+      "name": "Upper Street / Laycock Street (Stop G)",
+      "am_time": "07:50",
+      "pm_time": "16:40",
+      "lat": 51.54427,
+      "lng": -0.10322,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 10,
+      "name": "St Mary's Church (Stop N)",
+      "am_time": "07:55",
+      "pm_time": "16:35",
+      "lat": 51.538285,
+      "lng": -0.102289,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 11,
+      "name": "Angel Station (Stop G)",
+      "am_time": "08:00",
+      "pm_time": "16:30",
+      "lat": 51.533373,
+      "lng": -0.105637,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 12,
+      "name": "Queens College London",
+      "am_time": "08:15",
+      "pm_time": "16:15",
+      "lat": 51.518538,
+      "lng": -0.146772,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     }
+    ]
+   },
+   {
+    "name": "Fulham, Chelsea & Kensington",
+    "operator": "Vectare（第三方）",
+    "notes": "Queen's College London（Vectare，2026-27）线路页「Fulham, Chelsea & Kensington」；经纬度来自 Vectare 公开站点弹窗（/popup/<id>）内嵌坐标",
+    "source_url": "https://queenscollegelondon.vectare.co.uk/route_timetable/19461/",
+    "last_checked": "2026-12-08",
+    "stops": [
+     {
+      "order": 1,
+      "name": "Wandsworth Bridge Rd /Kings Road (Stop GB)",
+      "am_time": "07:20",
+      "pm_time": "17:05",
+      "lat": 51.47549,
+      "lng": -0.19434,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 2,
+      "name": "Carlyle Square /Chelsea (Stop KF)",
+      "am_time": "07:30",
+      "pm_time": "17:00",
+      "lat": 51.48665,
+      "lng": -0.17115,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 3,
+      "name": "Cadogan Gardens /Sloane Square (Stop E)",
+      "am_time": "07:37",
+      "pm_time": "16:53",
+      "lat": 51.49202,
+      "lng": -0.15901,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 4,
+      "name": "Brompton Square (Stop KU)",
+      "am_time": "07:43",
+      "pm_time": "16:47",
+      "lat": 51.497435,
+      "lng": -0.167493,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 5,
+      "name": "Queen's Gate (Stop GT)",
+      "am_time": "07:45",
+      "pm_time": "16:45",
+      "lat": 51.495,
+      "lng": -0.17912,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 6,
+      "name": "Kensington Palace (Stop N)",
+      "am_time": "07:50",
+      "pm_time": "16:40",
+      "lat": 51.502246,
+      "lng": -0.18776,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 7,
+      "name": "Holland St /High St Kensington (Stop H)",
+      "am_time": "07:52",
+      "pm_time": "16:38",
+      "lat": 51.5031,
+      "lng": -0.19165,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 8,
+      "name": "Notting Hill Gate Station (Stop G)",
+      "am_time": "07:55",
+      "pm_time": "16:35",
+      "lat": 51.508774,
+      "lng": -0.195297,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 9,
+      "name": "Lancaster Gate Station",
+      "am_time": "08:00",
+      "pm_time": "16:30",
+      "lat": 51.5118,
+      "lng": -0.175261,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 10,
+      "name": "Queen's College London",
+      "am_time": "08:15",
+      "pm_time": "16:15",
+      "lat": 51.518551,
+      "lng": -0.146754,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     }
+    ]
+   },
+   {
+    "name": "QCPS Minibus（预备部）",
+    "operator": "Vectare（第三方）",
+    "notes": "QCPS Minibus（Vectare，2026-27）线路页「QCPS Minibus」；下午有多班：以首站「QP: Queen's Park: Kingswood Avenue (junction Harvist Road)」为例 16:10（周一至周四）、16:10（周五）、16:55（周一至周四）、17:10（周五）、17:55（周一至周四）；stops 的 pm_time 取其中周一至周四运行的一班，其余各站其它班次见 Vectare 时刻表；Queen's College 预备部（Preparatory School）Year 3 及以上专用小巴，来自 queenscollegelondonprep.vectare.co.uk；经纬度来自 Vectare 公开站点弹窗（/popup/<id>）内嵌坐标",
+    "source_url": "https://queenscollegelondonprep.vectare.co.uk/route_timetable/23444/",
+    "last_checked": "2026-12-08",
+    "stops": [
+     {
+      "order": 1,
+      "name": "QP: Queen's Park: Kingswood Avenue (junction Harvist Road)",
+      "am_time": "07:30",
+      "pm_time": "16:10",
+      "lat": 51.534222,
+      "lng": -0.207483,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 2,
+      "name": "MV: Maida Vale: Elgin Avenue (opposite Elgin Market)",
+      "am_time": "07:45",
+      "pm_time": "15:50",
+      "lat": 51.530611,
+      "lng": -0.18468,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 3,
+      "name": "SJW: St John's Wood: Acacia Road",
+      "am_time": "08:00",
+      "pm_time": "15:40",
+      "lat": 51.535547,
+      "lng": -0.171647,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 4,
+      "name": "Queen's College Prep School",
+      "am_time": "08:15",
+      "pm_time": "15:30",
+      "lat": 51.521555,
+      "lng": -0.145809,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     }
+    ]
    }
   ]
  },
@@ -24620,25 +27491,135 @@
   "name": "King's House School",
   "postcode": "TW10 6ES",
   "website": "www.kingshouseschool.org",
-  "status": "no_detail",
-  "status_label": "无站点明细",
-  "note": "有 Barnes、Chiswick 两条线和一条小的 Twickenham 线；明细在 Vectare 网站（未访问）",
+  "status": "stops",
+  "status_label": "有站点明细",
+  "note": "Barnes、Chiswick 两条线：站点、时刻与坐标来自 Vectare 公开线路页/时刻表/站点弹窗（2026-27）；Twickenham 小线：学校官网写明需联系学校，Vectare 线路列表中没有此线，未收录站点",
   "routes": [
    {
     "name": "Barnes",
     "operator": "Vectare（第三方）",
-    "notes": "有 Barnes、Chiswick 两条线和一条小的 Twickenham 线；明细在 Vectare 网站（未访问）",
-    "source_url": "https://kingshouseschool.org/school-life/school-transport/",
-    "last_checked": "2026-12-07",
-    "stops": []
+    "notes": "King's House School Bus Service（Vectare，2026-27）线路页「Barnes」；经纬度来自 Vectare 公开站点弹窗（/popup/<id>）内嵌坐标",
+    "source_url": "https://kingshouseschool.vectare.co.uk/route_timetable/20310/",
+    "last_checked": "2026-12-08",
+    "stops": [
+     {
+      "order": 1,
+      "name": "Stop BD (AM) / Stop BF (PM) - North side of Barnes Pond",
+      "am_time": "07:45",
+      "pm_time": "16:45",
+      "lat": 51.47364,
+      "lng": -0.24689,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 2,
+      "name": "Station Road, Beverley Road Bus Stop",
+      "am_time": "07:48",
+      "pm_time": "16:42",
+      "lat": 51.470593,
+      "lng": -0.245053,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 3,
+      "name": "Bus Stop AP - Putney Common Road",
+      "am_time": "07:50",
+      "pm_time": "16:40",
+      "lat": 51.46832,
+      "lng": -0.22846,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 4,
+      "name": "Kings Stop, Garden Centre, Upper Richmond Road",
+      "am_time": "08:05",
+      "pm_time": "16:25",
+      "lat": 51.46509,
+      "lng": -0.26042,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 5,
+      "name": "King's House School",
+      "am_time": "08:20",
+      "pm_time": "16:10",
+      "lat": 51.45959,
+      "lng": -0.29286,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     }
+    ]
    },
    {
     "name": "Chiswick",
     "operator": "Vectare（第三方）",
-    "notes": "有 Barnes、Chiswick 两条线和一条小的 Twickenham 线；明细在 Vectare 网站（未访问）",
-    "source_url": "https://kingshouseschool.org/school-life/school-transport/",
-    "last_checked": "2026-12-07",
-    "stops": []
+    "notes": "King's House School Bus Service（Vectare，2026-27）线路页「Chiswick」；经纬度来自 Vectare 公开站点弹窗（/popup/<id>）内嵌坐标",
+    "source_url": "https://kingshouseschool.vectare.co.uk/route_timetable/20311/",
+    "last_checked": "2026-12-08",
+    "stops": [
+     {
+      "order": 1,
+      "name": "Bus stop on corner of Westville Road and Askew Road",
+      "am_time": "07:30",
+      "pm_time": "17:20",
+      "lat": 51.500302,
+      "lng": -0.239398,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 2,
+      "name": "Latymer School Kings Street",
+      "am_time": "07:32",
+      "pm_time": "17:15",
+      "lat": 51.49328,
+      "lng": -0.23797,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 3,
+      "name": "Corner of Bollo Lane Montgomery Road",
+      "am_time": "07:50",
+      "pm_time": "16:51",
+      "lat": 51.49573,
+      "lng": -0.27017,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 4,
+      "name": "Strand on the Green, outside The Steam Packet",
+      "am_time": "08:05",
+      "pm_time": "16:30",
+      "lat": 51.48734,
+      "lng": -0.28473,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 5,
+      "name": "Corner of Hartington Road and Coniston Close",
+      "am_time": "08:10",
+      "pm_time": "16:25",
+      "lat": 51.47915,
+      "lng": -0.27239,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 6,
+      "name": "Outside Roko Fitness",
+      "am_time": "08:12",
+      "pm_time": "16:21",
+      "lat": 51.476271,
+      "lng": -0.269092,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     },
+     {
+      "order": 7,
+      "name": "King's House School",
+      "am_time": "08:20",
+      "pm_time": "16:10",
+      "lat": 51.45963,
+      "lng": -0.29284,
+      "geocode_confidence": "精确到地点（Vectare 站点弹窗坐标）"
+     }
+    ]
    },
    {
     "name": "Twickenham（小线）",
