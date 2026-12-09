@@ -366,6 +366,37 @@ a { color: var(--pine-deep); }
 .detail dd { margin: 2px 0 0; }
 .en-sub { display: block; color: var(--muted); font-size: 13px; }
 
+.extra-section {
+  margin-top: 8px;
+  padding: 10px;
+  border-radius: 14px;
+  background: #f6f1e7;
+  border: 1px solid var(--line);
+}
+.extra-section h3 { margin: 0 0 6px; font-size: 16px; }
+.extra-section h4 { margin: 0 0 4px; font-size: 14px; }
+.extra-year, .extra-block { padding: 8px 0; border-top: 1px solid var(--line); }
+.extra-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 10px;
+  font-size: 14px;
+  padding: 2px 0;
+}
+.extra-list { list-style: none; margin: 4px 0 0; padding: 0; }
+.extra-list li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 8px;
+  font-size: 13px;
+  padding: 3px 0;
+}
+.arrangement { margin: 0 0 4px; font-size: 14px; line-height: 1.45; }
+.extra-section a { overflow-wrap: anywhere; }
+
 .bus-section {
   margin-top: 8px;
   padding: 10px;

@@ -19,6 +19,7 @@ import {
   religionLabel,
 } from "../labels";
 import { distanceKm, formatDistance } from "../lib/geo";
+import { PrivatePaths } from "./PrivatePaths";
 
 interface Props {
   school: School;
@@ -190,6 +191,7 @@ export function SchoolDetail({
           以这所学校为圆心，画同样的半径
         </label>
       )}
+      {independent && <PrivatePaths key={school.u} urn={school.u} />}
       {independent && (
         <BusSection
           bus={bus}
