@@ -396,6 +396,16 @@ a { color: var(--pine-deep); }
 }
 .arrangement { margin: 0 0 4px; font-size: 14px; line-height: 1.45; }
 .extra-section a { overflow-wrap: anywhere; }
+.extra-links { display: inline-flex; flex-wrap: wrap; gap: 8px; }
+.exam-scroll { overflow-x: auto; }
+.exam-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.exam-table th, .exam-table td {
+  padding: 4px 4px 4px 0;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  vertical-align: baseline;
+}
+.exam-table .num { white-space: nowrap; font-variant-numeric: tabular-nums; }
 
 .bus-section {
   margin-top: 8px;

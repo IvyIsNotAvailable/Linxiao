@@ -2,22 +2,28 @@ export interface Figure {
   value?: number | null;
   basis?: string | null;
   note?: string | null;
+  quote?: string | null;
   url?: string | null;
+  archive_url?: string | null;
 }
 
 export interface NamedCount {
   name?: string | null;
   count?: number | null;
+  stage?: string | null;
 }
 
 export interface NamedList {
   items?: NamedCount[] | null;
   url?: string | null;
+  archive_url?: string | null;
+  basis?: string | null;
 }
 
 export interface QualitativeNote {
   quote?: string | null;
   url?: string | null;
+  archive_url?: string | null;
 }
 
 export interface DestinationYear {
@@ -33,6 +39,16 @@ export interface DestinationYear {
   apprenticeship_employment?: Figure | null;
   gap_year?: Figure | null;
   art_music?: Figure | null;
+  offers_total?: Figure | null;
+  scholarships_count?: Figure | null;
+  gcse_9_7_pct?: Figure | null;
+  gcse_9_8_pct?: Figure | null;
+  gcse_9_pct?: Figure | null;
+  alevel_astar_a_pct?: Figure | null;
+  alevel_astar_b_pct?: Figure | null;
+  alevel_astar_pct?: Figure | null;
+  ib_average?: Figure | null;
+  ib_40plus_pct?: Figure | null;
   top_universities?: NamedList | null;
   top_subjects?: NamedList | null;
   senior_schools?: NamedList | null;
@@ -49,6 +65,12 @@ export interface DfeYear {
 
 export interface DestinationRecord {
   coverage?: string | null;
+  exam_coverage?: string | null;
+  exam_years?: string[] | null;
+  prep_coverage?: string | null;
+  prep_years?: string[] | null;
+  overall_coverage?: string | null;
+  overall_years?: string[] | null;
   years?: Record<string, DestinationYear> | null;
   dfe_16_18?: Record<string, DfeYear> | null;
   dfe_source?: { url?: string | null; publication?: string | null; note?: string | null } | null;
@@ -100,7 +122,33 @@ const METRIC_KEYS = [
   "apprenticeship_employment",
   "gap_year",
   "art_music",
+  "offers_total",
+  "scholarships_count",
 ] as const;
+
+export const EXAM_KEYS = [
+  "gcse_9_7_pct",
+  "gcse_9_8_pct",
+  "gcse_9_pct",
+  "alevel_astar_a_pct",
+  "alevel_astar_b_pct",
+  "alevel_astar_pct",
+  "ib_average",
+  "ib_40plus_pct",
+] as const;
+
+export const EXAM_LABEL: Record<(typeof EXAM_KEYS)[number], string> = {
+  gcse_9_7_pct: "GCSE 9–7",
+  gcse_9_8_pct: "GCSE 9–8",
+  gcse_9_pct: "GCSE 9",
+  alevel_astar_a_pct: "A-level A*–A",
+  alevel_astar_b_pct: "A-level A*–B",
+  alevel_astar_pct: "A-level A*",
+  ib_average: "IB 平均分",
+  ib_40plus_pct: "IB 40 分及以上",
+};
+
+export const STAGE_ORDER = ["11+", "13+", "16+"] as const;
 
 export const METRIC_LABEL: Record<(typeof METRIC_KEYS)[number], string> = {
   leavers_count: "毕业生人数",
@@ -113,6 +161,8 @@ export const METRIC_LABEL: Record<(typeof METRIC_KEYS)[number], string> = {
   apprenticeship_employment: "学徒或就业",
   gap_year: "间隔年",
   art_music: "艺术或音乐",
+  offers_total: "录取通知总数",
+  scholarships_count: "奖学金",
 };
 
 const BASIS_LABEL: Record<string, string> = {
@@ -171,6 +221,47 @@ export function yearHasFigures(year: DestinationYear): boolean {
   return namedItems(year.top_universities).length > 0 || namedItems(year.top_subjects).length > 0 || namedItems(year.senior_schools).length > 0;
 }
 
+export function yearHasMetricFigures(year: DestinationYear): boolean {
+  if (METRIC_KEYS.some((key) => numericValue(year[key]) != null)) return true;
+  return namedItems(year.top_universities).length > 0 || namedItems(year.top_subjects).length > 0;
+}
+
+export function yearHasExamFigures(year: DestinationYear): boolean {
+  return EXAM_KEYS.some((key) => numericValue(year[key]) != null);
+}
+
+export function formatExamFigure(key: (typeof EXAM_KEYS)[number], figure: Figure): string | null {
+  const value = numericValue(figure);
+  if (value == null) return null;
+  if (key === "ib_average") return `${value} 分`;
+  return `${value}%`;
+}
+
+export function basisLabel(basis: string | null | undefined): string | null {
+  if (!basis) return null;
+  return BASIS_LABEL[basis] ?? null;
+}
+
+function yearKeysDescending(keys: string[]): string[] {
+  return keys.filter((year) => /^\d{4}$/.test(year)).sort((a, b) => Number(b) - Number(a));
+}
+
+export function examYearEntries(record: DestinationRecord): [string, DestinationYear][] {
+  const years = record.years ?? {};
+  const listed = (record.exam_years ?? []).filter((year) => years[year] && yearHasExamFigures(years[year]));
+  const keys = listed.length > 0 ? listed : Object.keys(years).filter((year) => years[year] && yearHasExamFigures(years[year]));
+  return yearKeysDescending(keys).map((year) => [year, years[year]]);
+}
+
+/** Prep destination lists keep every published year, including a fourth year such as 2023. */
+export function prepListYears(record: DestinationRecord): [string, DestinationYear][] {
+  const years = record.years ?? {};
+  const hasList = (year: string) => namedItems(years[year]?.senior_schools).length > 0;
+  const listed = (record.prep_years ?? []).filter(hasList);
+  const keys = listed.length > 0 ? listed : Object.keys(years).filter(hasList);
+  return yearKeysDescending(keys).map((year) => [year, years[year]]);
+}
+
 export function recentYearEntries(years: Record<string, DestinationYear> | null | undefined): [string, DestinationYear][] {
   return Object.entries(years ?? {})
     .filter(([year]) => /^\d{4}$/.test(year))
@@ -199,11 +290,15 @@ export function shortNote(note: string | null | undefined): string | null {
   return text;
 }
 
-export function qualitativeExcerpt(year: DestinationYear): { text: string; url: string | null } | null {
+export function qualitativeExcerpt(year: DestinationYear): { text: string; url: string | null; archiveUrl: string | null } | null {
   const quote = (year.qualitative ?? []).find((item) => cleanText(item.quote ?? "").length > 0);
   if (!quote) return null;
   const text = cleanText(quote.quote ?? "");
-  return { text: text.length > 180 ? `${text.slice(0, 177)}…` : text, url: httpUrl(quote.url) };
+  return {
+    text: text.length > 180 ? `${text.slice(0, 177)}…` : text,
+    url: httpUrl(quote.url),
+    archiveUrl: httpUrl(quote.archive_url),
+  };
 }
 
 export function coverageLine(coverage: string | null | undefined): string {
@@ -223,4 +318,4 @@ export const GROUP_TYPE_LABEL: Record<string, string> = {
   trust: "信托或办学团体",
 };
 
-export { METRIC_KEYS };
+export { METRIC_KEYS, numericValue, namedItems };

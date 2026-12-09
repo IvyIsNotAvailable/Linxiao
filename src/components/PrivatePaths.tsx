@@ -1,18 +1,25 @@
 import { useEffect, useState } from "react";
 import {
+  EXAM_KEYS,
+  EXAM_LABEL,
   GROUP_TYPE_LABEL,
   METRIC_KEYS,
   METRIC_LABEL,
+  STAGE_ORDER,
+  basisLabel,
   cleanText,
   coverageLine,
+  examYearEntries,
+  formatExamFigure,
   formatFigure,
   httpUrl,
   loadPrivateExtras,
+  prepListYears,
   qualitativeExcerpt,
   recentDfeEntries,
   recentYearEntries,
   shortNote,
-  yearHasFigures,
+  yearHasMetricFigures,
   type CommonDestination,
   type DestinationRecord,
   type DestinationYear,
@@ -57,6 +64,7 @@ export function PrivatePaths({ urn }: { urn: number }) {
 
   return (
     <>
+      <ExamSection record={extras.destination} />
       <DestinationsSection record={extras.destination} />
       <GroupSection record={extras.feeder} />
     </>
@@ -72,11 +80,84 @@ function SourceLink({ url }: { url: string | null }) {
   );
 }
 
+function FigureLinks({ url, archiveUrl }: { url?: string | null; archiveUrl?: string | null }) {
+  const live = httpUrl(url);
+  const archived = httpUrl(archiveUrl);
+  if (!live && !archived) return null;
+  return (
+    <span className="extra-links">
+      {live && <a href={live} target="_blank" rel="noreferrer">来源</a>}
+      {archived && (
+        <a href={archived} target="_blank" rel="noreferrer">
+          来自互联网档案馆存档
+        </a>
+      )}
+    </span>
+  );
+}
+
+function ExamSection({ record }: { record: DestinationRecord | null }) {
+  const rows = record ? examYearEntries(record) : [];
+  const published = rows.flatMap(([year, entry]) =>
+    EXAM_KEYS.flatMap((key) => {
+      const figure = entry[key];
+      if (!figure) return [];
+      const shown = formatExamFigure(key, figure);
+      return shown ? [{ year, key, shown, figure }] : [];
+    }),
+  );
+  if (published.length === 0) {
+    const coverage = record?.exam_coverage;
+    if (!coverage || coverage === "not_applicable") return null;
+    return (
+      <section className="extra-section">
+        <h3>考试成绩</h3>
+        <p className="detail-note">{coverageLine(coverage)}</p>
+      </section>
+    );
+  }
+  return (
+    <section className="extra-section">
+      <h3>考试成绩</h3>
+      <p className="fine">IB 平均分是分数，不是百分比。其余为该年成绩占比。</p>
+      <div className="exam-scroll">
+        <table className="exam-table">
+          <thead>
+            <tr>
+              <th>年份</th>
+              <th>项目</th>
+              <th>成绩</th>
+              <th>来源</th>
+            </tr>
+          </thead>
+          <tbody>
+            {published.map((row) => (
+              <tr key={`${row.year}-${row.key}`}>
+                <td>{row.year}</td>
+                <td>{EXAM_LABEL[row.key]}</td>
+                <td className="num">{row.shown}</td>
+                <td>
+                  <FigureLinks url={row.figure.url} archiveUrl={row.figure.archive_url} />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
 function DestinationsSection({ record }: { record: DestinationRecord | null }) {
-  const years = recentYearEntries(record?.years).filter(([, year]) => yearHasFigures(year) || qualitativeExcerpt(year));
+  const years = recentYearEntries(record?.years).filter(([, year]) => {
+    if (yearHasMetricFigures(year)) return true;
+    const hasPrepList = (year.senior_schools?.items ?? []).some((item) => cleanText(item.name ?? ""));
+    return Boolean(qualitativeExcerpt(year)) && !hasPrepList;
+  });
   const dfeYears = recentDfeEntries(record?.dfe_16_18);
   const dfeUrl = httpUrl(record?.dfe_source?.url);
-  const empty = years.length === 0 && dfeYears.length === 0;
+  const prepYears = record ? prepListYears(record) : [];
+  const empty = years.length === 0 && dfeYears.length === 0 && prepYears.length === 0;
 
   return (
     <section className="extra-section">
@@ -91,6 +172,7 @@ function DestinationsSection({ record }: { record: DestinationRecord | null }) {
       ) : (
         years.map(([year, entry]) => <YearBlock key={year} year={year} entry={entry} />)
       )}
+      {record && <PrepLists record={record} />}
       {dfeYears.length > 0 && (
         <div className="extra-year">
           <h4>教育部 16–18 岁去向</h4>
@@ -113,7 +195,7 @@ function DestinationsSection({ record }: { record: DestinationRecord | null }) {
 }
 
 function YearBlock({ year, entry }: { year: string; entry: DestinationYear }) {
-  const figures = yearHasFigures(entry);
+  const figures = yearHasMetricFigures(entry);
   const excerpt = qualitativeExcerpt(entry);
   return (
     <div className="extra-year">
@@ -132,25 +214,79 @@ function YearBlock({ year, entry }: { year: string; entry: DestinationYear }) {
                   {METRIC_LABEL[key]} {shown}
                   {note ? <span className="en-sub">{note}</span> : null}
                 </span>
-                <SourceLink url={httpUrl(figure.url)} />
+                <FigureLinks url={figure.url} archiveUrl={figure.archive_url} />
               </div>
             );
           })}
           <NameList title="大学去向" list={entry.top_universities} cap={12} />
           <NameList title="专业去向" list={entry.top_subjects} cap={8} />
-          <NameList title="升入的中学" list={entry.senior_schools} cap={30} />
         </>
       ) : (
         <>
           <p className="detail-note">这一年学校只公开了概括说法，没有具体数字。</p>
           {excerpt && (
             <p className="fine">
-              {excerpt.text} <SourceLink url={excerpt.url} />
+              {excerpt.text} <FigureLinks url={excerpt.url} archiveUrl={excerpt.archiveUrl} />
             </p>
           )}
         </>
       )}
     </div>
+  );
+}
+
+function PrepLists({ record }: { record: DestinationRecord }) {
+  const years = prepListYears(record);
+  if (years.length === 0) return null;
+  return (
+    <>
+      {years.map(([year, entry]) => {
+        const list = entry.senior_schools;
+        const items = (list?.items ?? [])
+          .map((item, index) => ({
+            index,
+            name: cleanText(item.name ?? ""),
+            count: typeof item.count === "number" ? item.count : null,
+            stage: cleanText(item.stage ?? ""),
+          }))
+          .filter((item) => item.name);
+        if (items.length === 0) return null;
+        const stages = [
+          ...STAGE_ORDER.filter((stage) => items.some((item) => item.stage === stage)),
+          ...(items.some((item) => !item.stage) ? ["阶段未标明"] : []),
+        ];
+        const counted = basisLabel(list?.basis);
+        return (
+          <div key={year} className="extra-year">
+            <div className="extra-row">
+              <h4>
+                {year} 升入的中学
+                {counted ? `（${counted}）` : ""}
+              </h4>
+              <FigureLinks url={list?.url} archiveUrl={list?.archive_url} />
+            </div>
+            {stages.map((stage) => {
+              const group = items.filter((item) => (item.stage || "阶段未标明") === stage);
+              const shown = group.slice(0, 40);
+              return (
+                <div key={stage}>
+                  <p className="fine">{stage}</p>
+                  <ul className="extra-list">
+                    {shown.map((item) => (
+                      <li key={`${stage}-${item.index}`}>
+                        <span>{item.name}</span>
+                        {item.count != null && <span>{item.count}</span>}
+                      </li>
+                    ))}
+                  </ul>
+                  {group.length > shown.length && <p className="fine">还有 {group.length - shown.length} 所，见来源。</p>}
+                </div>
+              );
+            })}
+          </div>
+        );
+      })}
+    </>
   );
 }
 
