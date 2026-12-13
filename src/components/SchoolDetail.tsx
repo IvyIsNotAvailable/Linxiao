@@ -20,6 +20,7 @@ import {
 } from "../labels";
 import { distanceKm, formatDistance } from "../lib/geo";
 import { PrivatePaths } from "./PrivatePaths";
+import { MumsnetPanel, PrivateProfilePanel, StateHoursPanel } from "./SchoolFacts";
 
 interface Props {
   school: School;
@@ -191,7 +192,9 @@ export function SchoolDetail({
           以这所学校为圆心，画同样的半径
         </label>
       )}
-      {independent && <PrivatePaths key={school.u} urn={school.u} />}
+      {independent && <PrivateProfilePanel key={`profile-${school.u}`} urn={school.u} />}
+      {!independent && <StateHoursPanel key={`hours-${school.u}`} urn={school.u} />}
+      {independent && <PrivatePaths key={`paths-${school.u}`} urn={school.u} />}
       {independent && (
         <BusSection
           bus={bus}
@@ -200,6 +203,7 @@ export function SchoolDetail({
           onClearRoute={onClearRoute}
         />
       )}
+      <MumsnetPanel key={`mums-${school.u}`} urn={school.u} />
       <p className="fine">筛选学段简称：{PHASE_LABEL[school.ph]}。直线距离不是学区边界。</p>
     </article>
   );
